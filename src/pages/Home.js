@@ -54,13 +54,13 @@ function Home() {
           </li>
           <li className="item">
             <h2>Libraries & Frameworks</h2>
-            <span>React.js, Tailwind CSS</span>
+            <span>React.js, Django, Tailwind CSS</span>
           </li>
           <li className="item">
             <h2>Tools & Platforms</h2>
             <span>
-              Unity, Tableau, Tableau Prep, Firebase, MySQL, Docker, Qt Creator,
-              Android Studio
+              AWS EC2 - RDS, Unity, Tableau, Tableau Prep, Firebase, MySQL,
+              Docker, Qt Creator, Android Studio
             </span>
           </li>
         </ol>

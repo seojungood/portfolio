@@ -8,18 +8,30 @@ import FFR from "../assets/ffrimg.png";
 import firestrike_img from "../assets/vr_img.jpeg";
 import icegunga_img from "../assets/icegunga_img.png";
 import socialmedia_img from "../assets/socialmedia.jpeg";
+import PantryHelper_img from "../assets/PantryHelperLogo.png";
+import Ball_img from "../assets/BallLogo.png";
 
 // import pixelDrawerDoc from "../documents/pixelDrawerDescription.pdf";
 // import SpreadsheetREADME from "../documents/SpreadsheetREADME.pdf";
 import GameDayWhitePaper from "../documents/GameDayWhitePaper.pdf";
 import GameDayInfographic from "../documents/GameDayInfographic.pdf";
 import simonGameREADME from "../documents/SimoneGameREADME.pdf";
+import pantryHelperREADME from "../documents/PantryHelperDesignDoc.pdf";
+import androidDrawingREADME from "../documents/AndroidDrawingApp.pdf";
+import marbleGameREADME from "../documents/MarbleGameREADME.pdf";
 // import DOFREADME from "../documents/unityDoFREADME.pdf";
 // import FFRREADME from "../documents/UnityFFRREADME.pdf";
 // import firestrikePPT from "../documents/firestrike_ppt.pdf";
 // import icegungeREADME from "../documents/IceGungaMasterREADME.pdf";
 
 export const ProjectList = [
+  {
+    name: "Capstone Project (Coming soon)",
+    image: PantryHelper_img,
+    skills: "React.js, Javascript, Node.js, Mysql, AWS EC2 - RDS",
+    githubLink: pantryHelperREADME,
+    demoLink: "https://youtu.be/lU-x-t5yaQU",
+  },
   {
     name: "Pixel Drawer",
     image: pixelDrawer,
@@ -63,6 +75,20 @@ export const ProjectList = [
     githubLink:
       "https://gitfront.io/r/tjwnsgood/UAAmvwMyKoYN/assignment-3-foveated-rendering-seojungood/",
     demoLink: "https://youtu.be/C26XB8kTuMw",
+  },
+  {
+    name: "Android - Drawing App",
+    image: FFR,
+    skills: "Android Studio, Kotlin",
+    githubLink: androidDrawingREADME,
+    demoLink: "https://youtu.be/rX4tNazfEQc",
+  },
+  {
+    name: "Android - Marble Game",
+    image: Ball_img,
+    skills: "Android Studio, Kotlin",
+    githubLink: marbleGameREADME,
+    demoLink: "https://youtu.be/qaz4TH9BXXE",
   },
   {
     name: "Super Bowl Twitter Data Analysis",
