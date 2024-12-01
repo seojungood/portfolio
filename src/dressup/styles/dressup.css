@@ -152,3 +152,39 @@ img{
     display: block;
   }
 }
+
+.loading-screen {
+  position: fixed; /* Cover the entire screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* Ensure it's on top */
+  pointer-events: auto; /* Allow pointer events on the loading screen */
+}
+
+body.locked {
+  overflow: hidden; /* Prevent scrolling */
+  pointer-events: none; /* Disable interactions with the rest of the page */
+}
+
+.checkmark {
+  width: 100px; /* Adjust size as needed */
+  height: 100px;
+  color: white;
+  animation: fadeIn 0.5s ease forwards; /* Fade-in effect */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

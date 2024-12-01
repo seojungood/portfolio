@@ -5,6 +5,9 @@ import Todolist from "../assets/todolist.webp";
 import simonGame from "../assets/simonGameImage.jpeg";
 import DOF from "../assets/depthOfPerceptionimg.png";
 import FFR from "../assets/ffrimg.png";
+import uDraw from "../assets/uDraw.jpg";
+import MusicmateImg from "../assets/MusicMate.png";
+import SSEHImage from "../assets/SSEHImage.PNG";
 import firestrike_img from "../assets/vr_img.jpeg";
 import icegunga_img from "../assets/icegunga_img.png";
 import socialmedia_img from "../assets/socialmedia.jpeg";
@@ -19,6 +22,7 @@ import simonGameREADME from "../documents/SimoneGameREADME.pdf";
 import pantryHelperREADME from "../documents/PantryHelperDesignDoc.pdf";
 import androidDrawingREADME from "../documents/AndroidDrawingApp.pdf";
 import marbleGameREADME from "../documents/MarbleGameREADME.pdf";
+import SSEHDemo from "../documents/SSEH.pdf";
 // import DOFREADME from "../documents/unityDoFREADME.pdf";
 // import FFRREADME from "../documents/UnityFFRREADME.pdf";
 // import firestrikePPT from "../documents/firestrike_ppt.pdf";
@@ -26,11 +30,27 @@ import marbleGameREADME from "../documents/MarbleGameREADME.pdf";
 
 export const ProjectList = [
   {
-    name: "Capstone Project (Coming soon)",
+    name: "Capstone Project - Pantry Helper",
     image: PantryHelper_img,
-    skills: "React.js, Javascript, Node.js, Mysql, AWS EC2 - RDS",
+    skills: "Javascript, React.js, Node.js, MySQL, AWS EC2 - RDS",
     githubLink: pantryHelperREADME,
-    demoLink: "https://youtu.be/lU-x-t5yaQU",
+    demoLink: "https://www.pantry-helper.com/about",
+  },
+  {
+    name: "MusicMate by Dasoni",
+    image: MusicmateImg,
+    skills: "Java, Kotlin, Android Studio",
+    githubLink:
+      "https://www.figma.com/design/l879seOVPf0LIijH7miIE3/%EB%AE%A4%EC%A7%81%EB%A9%94%EC%9D%B4%ED%8A%B8?node-id=0-1&t=yE7fiWxyT3i4d640-0",
+    demoLink: "https://youtu.be/sn2otse0ado",
+  },
+  {
+    name: "Automated Education Program",
+    image: SSEHImage,
+    skills: ".NET(C#), SQL, Gemini API",
+    githubLink:
+      "https://www.figma.com/design/eyv73ksw87mLXSwI2laqyC/%EA%B5%AC%EA%B8%80-Gemini-API-%ED%95%B4%EC%BB%A4%ED%86%A4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8?node-id=0-1&t=bIOtX0w6NWdTwTfU-0",
+    demoLink: SSEHDemo,
   },
   {
     name: "Pixel Drawer",
@@ -38,13 +58,6 @@ export const ProjectList = [
     skills: "Qt Creator, C++",
     githubLink: "https://gitfront.io/r/seojungood/7d5LC6SfnN65/pixel-drawer/",
     demoLink: "https://youtu.be/o6MAB7HMz7c",
-  },
-  {
-    name: "Spreadsheet",
-    image: Spreadsheet,
-    skills: "C#, MAUI, XAML",
-    githubLink: "https://gitfront.io/r/seojungood/aNVx1mgykFWj/spreadsheet/",
-    demoLink: "https://youtu.be/qKMoC4Z3LO0",
   },
   {
     name: "Unity - Depth of Perception",
@@ -78,10 +91,17 @@ export const ProjectList = [
   },
   {
     name: "Android - Drawing App",
-    image: FFR,
+    image: uDraw,
     skills: "Android Studio, Kotlin",
     githubLink: androidDrawingREADME,
     demoLink: "https://youtu.be/rX4tNazfEQc",
+  },
+  {
+    name: "Spreadsheet",
+    image: Spreadsheet,
+    skills: "C#, MAUI, XAML",
+    githubLink: "https://gitfront.io/r/seojungood/aNVx1mgykFWj/spreadsheet/",
+    demoLink: "https://youtu.be/qKMoC4Z3LO0",
   },
   {
     name: "Android - Marble Game",

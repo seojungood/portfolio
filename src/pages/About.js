@@ -7,6 +7,7 @@ import "react-vertical-timeline-component/style.min.css";
 import SchoolIcon from "@material-ui/icons/School";
 import WorkIcon from "@material-ui/icons/Work";
 import CertificateIcon from "@material-ui/icons/AssignmentTurnedIn";
+import { Link } from "react-router-dom";
 
 import "../styles/About.css";
 
@@ -45,7 +46,7 @@ function About() {
           icon={<WorkIcon />}
         >
           <h3 className="vertical-timeline-element-title">
-            QC Inspector - LBSOL
+            Software QC Intern - DPQUE LLC
           </h3>
           <h4 className="vertical-timeline-element-subtitle">Orem, UT</h4>
           <p>
@@ -111,7 +112,7 @@ function About() {
 
         <VerticalTimelineElement
           className="vertical-timeline-element--education"
-          date="Fall 2020 - Fall 2024"
+          date="August 2020 - December 2024"
           iconStyle={{ background: "black", color: "white" }}
           icon={<SchoolIcon />}
         >
@@ -121,34 +122,113 @@ function About() {
           <h4 className="vertical-timeline-element-subtitle">
             Bachelor's Degree
           </h4>
-          <p>Computer Science</p>
+          <p>B.S. in Computer Science</p>
+          <p>- Dean's List for all semesters</p>
+        </VerticalTimelineElement>
+
+        <VerticalTimelineElement
+          className="vertical-timeline-element--education"
+          date="August 2024"
+          iconStyle={{ background: "black", color: "white" }}
+          icon={<CertificateIcon />}
+        >
+          <h3 className="vertical-timeline-element-title">
+            Google Gemini API Competition
+          </h3>
+          <h4 className="vertical-timeline-element-subtitle">
+            Automated Education Program - .Net (C#), MsSQL
+          </h4>
+          <p>
+            - Developed a program that accepts PDFs or text files, analyzes key
+            vocabularies, provides definitions, and generates practice exams to
+            enhance user learning.
+          </p>
+          <p>
+            - Integrated Gemini's AI-powered features into a notebook concept,
+            enabling users to share notes socially and facilitating independent
+            study
+          </p>
+          <p>
+            <a href="https://www.figma.com/design/eyv73ksw87mLXSwI2laqyC/%EA%B5%AC%EA%B8%80-Gemini-API-%ED%95%B4%EC%BB%A4%ED%86%A4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8?node-id=0-1&t=bIOtX0w6NWdTwTfU-0">
+              Figma Components
+            </a>
+          </p>
+          <p>
+            <Link to="/project/2">More...</Link>
+          </p>
+        </VerticalTimelineElement>
+
+        <VerticalTimelineElement
+          className="vertical-timeline-element--education"
+          date="June 2024 - September 2024"
+          iconStyle={{ background: "black", color: "white" }}
+          icon={<WorkIcon />}
+        >
+          <h3 className="vertical-timeline-element-title">
+            Android Developer - Dasoni Co, Ltd
+          </h3>
+          <h4 className="vertical-timeline-element-subtitle">
+            Remote, Rep. of Korea
+          </h4>
+          <p>
+            - Developed and enhanced the user interface and experience for
+            Musicmate, a government-supported Android app that empowers
+            individuals with intellectual disabilities to discover and train
+            their musical abilities through engaging, game-like interactions
+          </p>
+          <p>
+            - Implemented accessible features using Firebase, enhancing user
+            experience and learning outcomes for disabled users.
+          </p>
+          <p>
+            - Implemented accessible features using Firebase, enhancing user
+            experience and learning outcomes for disabled users.
+          </p>
+          <p>
+            <a href="https://www.figma.com/design/l879seOVPf0LIijH7miIE3/%EB%AE%A4%EC%A7%81%EB%A9%94%EC%9D%B4%ED%8A%B8?node-id=0-1&t=yE7fiWxyT3i4d640-0">
+              Figma Components
+            </a>
+          </p>
+          <p>
+            <Link to="/project/1">More...</Link>
+          </p>
         </VerticalTimelineElement>
 
         <VerticalTimelineElement
           className="vertical-timeline-element--education"
           date="Feb 2024 - Present"
           iconStyle={{ background: "black", color: "white" }}
-          icon={<SchoolIcon />}
+          icon={<WorkIcon />}
         >
           <h3 className="vertical-timeline-element-title">
-            Full-Stack Intern - Innosys, Inc
+            Full-Stack Intern - InnoSys, Inc
           </h3>
           <h4 className="vertical-timeline-element-subtitle">
             Salt Lake City, UT
           </h4>
           <p>
-            <a href="https://www.ilumens.com/">iLumens.com</a> - IoT sensor and
+            <a href="https://www.ilumens.com/">iLumens, LLC</a> - IoT sensor and
             controls company
           </p>
           <p>
             - Developed and managed cloud-based IoT applications, utilizing
-            React frameworks and Javascript with Python and Django
+            React frameworks and TypeScript with Python and Django
           </p>
           <p>
-            - Implemented RESTful APIs to facilitate communication between
-            frontend and backend components, such as connecting sensors to smart
-            monitors, and displaying IoT sensor data on a dashboard through
-            dynamic data visualizing charts
+            - Developed and maintained code for communication with the Astarte
+            database and implemented RESTful APIs, enabling seamless data
+            exchange and packet transmission to ESP devices for real-time
+            monitoring and control.
+          </p>
+          <p>
+            - Acquired IoT-specific knowledge by managing real-time data streams
+            and creating data visualization tools, leading to improved
+            operational efficiency.
+          </p>
+          <p>
+            - Collaborated in an Agile start-up work environment, contributing
+            to iterative development, continuous integration, and regular sprint
+            reviews to enhance project efficiency and team communication.
           </p>
         </VerticalTimelineElement>
       </VerticalTimeline>

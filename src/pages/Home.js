@@ -15,8 +15,8 @@ function Home() {
         <h2>Hello, I'm Seojun Chung</h2>
         <div className="prompt">
           <p>
-            Software developer with a passion and ambition for designing and
-            creating.
+            Software developer with a passion and ambition for problem-solving,
+            designing and creating.
           </p>
           <div className="links">
             <a href={Pdf} target="_blank">
@@ -44,26 +44,30 @@ function Home() {
 
       <div className="skills">
         <h1>Skills</h1>
-        <ol className="list">
-          <li className="item">
+        <div className="skills-grid">
+          <div className="skill-box">
             <h2>Programming Languages</h2>
             <span>
-              JavaScript, TypeScript, Java, C/C++, C#, HTML, CSS, Python,
-              Kotlin, SQL
+              JavaScript, TypeScript, C/C++, C#, Python, Java, Kotlin, SQL,
+              HTML/CSS
             </span>
-          </li>
-          <li className="item">
+          </div>
+          <div className="skill-box">
             <h2>Libraries & Frameworks</h2>
-            <span>React.js, Django, Tailwind CSS</span>
-          </li>
-          <li className="item">
-            <h2>Tools & Platforms</h2>
+            <span>React.js, Node.js, Django, TailwindCSS</span>
+          </div>
+          <div className="skill-box">
+            <h2>Databases & Cloud Computing</h2>
             <span>
-              AWS EC2 - RDS, Unity, Tableau, Tableau Prep, Firebase, MySQL,
-              Docker, Qt Creator, Android Studio
+              MySQL, MsSQL, PostgreSQL, Amazon Web Services (AWS), Google Cloud
+              Platform (GCP), Firebase,
             </span>
-          </li>
-        </ol>
+          </div>
+          <div className="skill-box">
+            <h2>Tools & Containerization</h2>
+            <span>VS Code, Android Studio, Docker, CI/CD, Unity</span>
+          </div>
+        </div>
       </div>
 
       <div className="skills" style={{ borderTop: "1px solid gray" }}>

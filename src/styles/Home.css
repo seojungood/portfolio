@@ -33,19 +33,33 @@
 .prompt svg {
   font-size: 60px;
   margin: 5px;
-  color: white;
+  color: white; /* Icon color */
   cursor: pointer;
+  border-radius: 50%; /* Circular background */
+  padding: 10px; /* Padding around icons */
+  transition: background 0.3s ease, transform 0.3s ease; /* Smooth transition */
 }
-.prompt a{
+.prompt svg:hover {
+  background: rgba(255, 255, 255, 0.5); /* Change background color on hover */
+  transform: translateY(-3px); /* Lift effect on hover */
+}
+.prompt a {
   font-size: 30px;
   font-weight: 400;
-  background: white;
+  background: white; /* Background color */
   border: none;
-  border-radius: 50px;
-  padding: 8px 10px;
+  border-radius: 50px; /* Rounded corners */
+  padding: 10px 20px; /* Adjusted padding for a rectangular shape */
   cursor: pointer;
   color: black;
   text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease; /* Smooth transition */
+}
+
+.prompt a:hover {
+  background: rgba(255, 255, 255, 0.7); /* Lighter background on hover */
+  transform: translateY(-3px); /* Lift effect on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional shadow for depth */
 }
 
 .links{
@@ -53,6 +67,10 @@
   align-items: center;
   justify-content: center;
   transition: font-size 0.3s ease;
+}
+.prompt svg:hover {
+  background: rgba(255, 255, 255, 0.5); /* Change background color on hover */
+  transform: translateY(-3px); /* Lift effect on hover */
 }
 
 .skills {
@@ -64,8 +82,9 @@
   align-items: center;
 }
 
-.skills h1 {
+.skills h1{
   color: black;
+  font-size: 3rem;
 }
 
 .skills .list {
@@ -77,7 +96,7 @@
   font-size: 20px;
 }
 
-@media only screen and (max-width: 850px) {
+@media only screen and (max-width: 1070px) {
   .about h2 {
     font-size: 35px;
   }
@@ -109,4 +128,35 @@
   .links a {
     font-size: 1rem;
   }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px; /* Adjust the gap between boxes as needed */
+  width: 60%;
+  margin: auto; /* Center the grid */
+  margin-bottom: 2rem;
+}
+
+.skill-box {
+  background-color: #f0f0f0; /* Change background color as needed */
+  border-radius: 15px; /* Rounded corners */
+  padding: 20px; /* Padding inside the box */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow for depth */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.skill-box:hover {
+  transform: translateY(-5px); /* Slight lift on hover */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow effect on hover */
+}
+.skill-box h2 {
+  margin-bottom: 10px; 
+  font-size: 2rem;
+}
+
+.skill-box span {
+  margin-bottom: 10px; 
+  font-size: 1rem;
 }

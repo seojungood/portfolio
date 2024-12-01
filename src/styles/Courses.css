@@ -9,19 +9,27 @@
   width: 60%;
 }
 
-.course{
-  background: lightgrey;
-  margin-bottom: 5px;
-  padding: 10px 20px;
+.course {
+  background: rgba(211, 211, 211, 0.7); /* Light grey with transparency */
+  border-radius: 15px; /* Rounded corners */
+  margin-bottom: 10px; /* Increased margin for spacing */
+  padding: 15px 20px; /* More padding for a better look */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effects */
 }
 
-.title{
+.course:hover {
+  transform: translateY(-5px); /* Slight lift on hover */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Shadow effect on hover */
+}
+
+.title {
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  font-size: 1.2rem; /* Slightly larger font size */
+  font-weight: bold; /* Bold for emphasis */
 }
-
 .content{
   max-height: 0;
   overflow: hidden;
