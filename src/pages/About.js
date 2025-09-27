@@ -17,7 +17,7 @@ function About() {
       <div className="aboutme">
         <h2>Hello again, My name is Seojun Chung</h2>
         {/* <p> 
-            I'm a software developer and currently a student at the 
+            I'm a software Engineer and currently a student at the 
             University of Utah majoring in Computer Science.
           </p>
           <p>
