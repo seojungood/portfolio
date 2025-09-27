@@ -15,7 +15,7 @@ function Home() {
         <h2>Hello, I'm Seojun Chung</h2>
         <div className="prompt">
           <p>
-            Software developer with a passion and ambition for problem-solving,
+            Software engineer with a passion and ambition for problem-solving,
             designing and creating.
           </p>
           <div className="links">
@@ -54,7 +54,7 @@ function Home() {
           </div>
           <div className="skill-box">
             <h2>Libraries & Frameworks</h2>
-            <span>React.js, Node.js, Django, TailwindCSS</span>
+            <span>React.js, Angular, Node.js, Django, Spring, TailwindCSS</span>
           </div>
           <div className="skill-box">
             <h2>Databases & Cloud Computing</h2>
@@ -65,7 +65,10 @@ function Home() {
           </div>
           <div className="skill-box">
             <h2>Tools & Containerization</h2>
-            <span>VS Code, Android Studio, Docker, CI/CD, Unity</span>
+            <span>
+              VS Code, Android Studio, Docker, CI/CD, CircleCI, Swagger Hub,
+              OpenAPI, Postman, Unity
+            </span>
           </div>
         </div>
       </div>

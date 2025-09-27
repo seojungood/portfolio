@@ -196,7 +196,7 @@ function About() {
 
         <VerticalTimelineElement
           className="vertical-timeline-element--education"
-          date="Feb 2024 - Present"
+          date="Feb 2024 - Dec 2024"
           iconStyle={{ background: "black", color: "white" }}
           icon={<WorkIcon />}
         >
@@ -230,6 +230,24 @@ function About() {
             to iterative development, continuous integration, and regular sprint
             reviews to enhance project efficiency and team communication.
           </p>
+        </VerticalTimelineElement>
+        <VerticalTimelineElement
+          className="vertical-timeline-element--education"
+          date="Jan 2025 - Current"
+          iconStyle={{ background: "black", color: "white" }}
+          icon={<WorkIcon />}
+        >
+          <h3 className="vertical-timeline-element-title">
+            Software Engineer, Special Projects - ObservePoint
+          </h3>
+          <h4 className="vertical-timeline-element-subtitle">
+            Pleasant Grove, UT
+          </h4>
+          <p>
+            <a href="https://www.observepoint.com/">ObservePoint</a> - Data
+            governance for websites
+          </p>
+          <p>- Help users govern their websites</p>
         </VerticalTimelineElement>
       </VerticalTimeline>
     </div>
