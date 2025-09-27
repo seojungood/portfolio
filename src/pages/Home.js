@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import LinkedInIcon from "@material-ui/icons/LinkedIn";
 import GithubIcon from "@material-ui/icons/GitHub";
 import EmailIcon from "@material-ui/icons/Email";
@@ -9,6 +9,41 @@ import Courses from "./Courses";
 import { BorderTop } from "@material-ui/icons";
 
 function Home() {
+  const skillsRef = useRef(null);
+  const courseworksRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in-view');
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+      }
+    );
+
+    if (skillsRef.current) {
+      observer.observe(skillsRef.current);
+    }
+    if (courseworksRef.current) {
+      observer.observe(courseworksRef.current);
+    }
+
+    return () => {
+      if (skillsRef.current) {
+        observer.unobserve(skillsRef.current);
+      }
+      if (courseworksRef.current) {
+        observer.unobserve(courseworksRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div className="home">
       <div className="about">
@@ -42,7 +77,7 @@ function Home() {
 
       <Dressup />
 
-      <div className="skills">
+      <div className="skills" ref={skillsRef}>
         <h1>Skills</h1>
         <div className="skills-grid">
           <div className="skill-box">
@@ -73,7 +108,7 @@ function Home() {
         </div>
       </div>
 
-      <div className="skills" style={{ borderTop: "1px solid gray" }}>
+      <div className="skills" style={{ borderTop: "1px solid gray" }} ref={courseworksRef}>
         <h2>Related Courseworks</h2>
       </div>
 

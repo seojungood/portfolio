@@ -30,6 +30,61 @@
   margin: 40px;
   box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.2);
   text-align: center;
+  opacity: 0;
+  transform: translateX(-100px);
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+/* Staggered animation delays for each project item */
+.projectItem:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.projectItem:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.projectItem:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.projectItem:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+.projectItem:nth-child(5) {
+  animation-delay: 0.9s;
+}
+
+.projectItem:nth-child(6) {
+  animation-delay: 1.1s;
+}
+
+.projectItem:nth-child(7) {
+  animation-delay: 1.3s;
+}
+
+.projectItem:nth-child(8) {
+  animation-delay: 1.5s;
+}
+
+.projectItem:nth-child(9) {
+  animation-delay: 1.7s;
+}
+
+.projectItem:nth-child(10) {
+  animation-delay: 1.9s;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 .projectItem:hover {
   box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.5);
