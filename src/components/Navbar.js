@@ -23,9 +23,9 @@ function Navbar() {
         </button>
       </div>
       <div className='links'>
-        <Link to='/'> Home </Link>
-        <Link to='/projects'> Projects </Link>
-        <Link to='/about'> About </Link>
+        <Link to='/old'> Home </Link>
+        <Link to='/old/projects'> Projects </Link>
+        <Link to='/old/about'> About </Link>
       </div>
     </div>
   );

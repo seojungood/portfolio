@@ -90,10 +90,10 @@ function Dressup() {
         if (top === 1) {
           window.location.href = "https://github.com/seojungood/portfolio";
         } else if (top === 2) {
-          navigate("/projects");
+          navigate("/old/projects");
           window.scrollTo(0, 0);
         } else if (top === 3) {
-          navigate("/about");
+          navigate("/old/about");
           window.scrollTo(0, 0);
         }
       }, 1000);

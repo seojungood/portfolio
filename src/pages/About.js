@@ -115,7 +115,7 @@ function About() {
             </a>
           </p>
           <p>
-            <Link to="/project/1">More...</Link>
+            <Link to="/old/project/1">More...</Link>
           </p>
         </VerticalTimelineElement>
 
@@ -147,7 +147,7 @@ function About() {
             </a>
           </p>
           <p>
-            <Link to="/project/2">More...</Link>
+            <Link to="/old/project/2">More...</Link>
           </p>
         </VerticalTimelineElement>
 
