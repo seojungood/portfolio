@@ -1,9 +1,31 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import '../styles/StickyNotes.css';
 import stickyNotesHorizontal from '../assets/stickynotes_hor.png';
 import stickyNotesVertical from '../assets/stickynotes_ver.png';
 
 function StickyNotes() {
+  const imageRef = useRef(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    const handleImageLoad = () => {
+      setImageLoaded(true);
+    };
+
+    if (imageRef.current) {
+      if (imageRef.current.complete) {
+        handleImageLoad();
+      } else {
+        imageRef.current.addEventListener('load', handleImageLoad);
+        return () => {
+          if (imageRef.current) {
+            imageRef.current.removeEventListener('load', handleImageLoad);
+          }
+        };
+      }
+    }
+  }, []);
+
   const handleObservePointClick = () => {
     window.open('https://observepoint.com', '_blank');
   };
@@ -21,6 +43,7 @@ function StickyNotes() {
       {/* Desktop/Tablet version */}
       <div className="sticky-notes-horizontal">
         <img 
+          ref={imageRef}
           src={stickyNotesHorizontal} 
           alt="Seojun Chung - Software Engineer" 
           className="sticky-notes-image"

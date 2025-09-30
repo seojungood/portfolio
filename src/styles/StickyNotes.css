@@ -12,9 +12,17 @@
 .sticky-notes-image {
   width: 100vw;
   height: 100vh;
-  object-fit: cover;
+  object-fit: fill;
   display: block;
 }
+
+/* Alternative: Use object-fit: contain for consistent positioning */
+/*
+.sticky-notes-image {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+*/
 
 /* Horizontal image positioning */
 .sticky-notes-horizontal .sticky-notes-image {
@@ -50,37 +58,43 @@
 .clickable-area {
   position: absolute;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  border-radius: 4px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  border: 2px solid transparent;
 }
 
 .clickable-area:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
 }
 
-/* Horizontal version clickable areas - these will need to be adjusted based on actual image positions */
+.clickable-area:active {
+  transform: scale(0.98);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Horizontal version clickable areas - updated positioning */
 .observepoint-horizontal {
-  /* Position over "ObservePoint" text in horizontal image */
-  top: 75%; /* Approximate position - will need adjustment */
-  left: 20%;
-  width: 25%;
-  height: 8%;
+  top: 78%;
+  left: 46%;
+  width: 8%;
+  height: 5%;
 }
 
 .linkedin-horizontal {
-  /* Position over "Find me on LinkedIn" text in horizontal image */
-  top: 45%;
-  right: 15%;
-  width: 20%;
-  height: 6%;
+  top: 52%;
+  right: 23%;
+  width: 7%;
+  height: 5%;
 }
 
 .portfolio-horizontal {
-  /* Position over "seojunchung.com" text in horizontal image */
-  top: 65%;
-  right: 15%;
-  width: 20%;
-  height: 6%;
+  top: 62%;
+  right: 24%;
+  width: 13%;
+  height: 5%;
 }
 
 /* Vertical version clickable areas - these will need to be adjusted based on actual image positions */
@@ -117,6 +131,13 @@
   .sticky-notes-vertical {
     display: flex !important;
   }
+  
+  /* Enhanced mobile hover effects */
+  .clickable-area:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
+  }
 }
 
 @media screen and (min-width: 769px) {
@@ -126,6 +147,23 @@
   
   .sticky-notes-vertical {
     display: none !important;
+  }
+  
+  /* Desktop hover effects */
+  .clickable-area:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+  }
+}
+
+/* Touch device support */
+@media (hover: none) and (pointer: coarse) {
+  .clickable-area:active {
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    transform: scale(1.1);
   }
 }
 
