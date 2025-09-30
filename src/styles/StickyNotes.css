@@ -97,29 +97,26 @@
   height: 5%;
 }
 
-/* Vertical version clickable areas - these will need to be adjusted based on actual image positions */
+/* Vertical version clickable areas - updated positioning */
 .observepoint-vertical {
-  /* Position over "ObservePoint" text in vertical image */
-  top: 70%;
-  left: 25%;
-  width: 50%;
-  height: 8%;
+  top: 62%;
+  left: 40%;
+  width: 16%;
+  height: 3%;
 }
 
 .linkedin-vertical {
-  /* Position over "Find me on LinkedIn" text in vertical image */
   top: 50%;
-  left: 25%;
-  width: 50%;
-  height: 6%;
+  left: 80%;
+  width: 10%;
+  height: 3%;
 }
 
 .portfolio-vertical {
-  /* Position over "seojunchung.com" text in vertical image */
-  top: 60%;
-  left: 25%;
-  width: 50%;
-  height: 6%;
+  top: 54%;
+  left: 69%;
+  width: 20%;
+  height: 3%;
 }
 
 /* Responsive breakpoints */
