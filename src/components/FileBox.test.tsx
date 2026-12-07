@@ -1,7 +1,12 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FileBox } from './FileBox'
-import type { Project } from '../data/projects'
+import {
+  FILE_BOX_TAB_COLUMNS,
+  MINI_GAME_TAB_LABEL,
+  oldSchoolProjects,
+  type Project,
+} from '../data/projects'
 
 vi.mock('../hooks/useMute', () => ({
   playPeel: vi.fn(),
@@ -11,6 +16,7 @@ const sample: Project[] = [
   {
     id: 'simon',
     name: 'Simon Game',
+    tabLabel: 'simon game',
     summary: 'Classic memory game in Qt/C++.',
     skills: 'Qt Creator, C++',
     image: '/projects/simon.webp',
@@ -20,6 +26,7 @@ const sample: Project[] = [
   {
     id: 'todolist',
     name: 'Todo List (Next.js)',
+    tabLabel: 'todo list',
     summary: 'Next.js + Prisma learning app.',
     skills: 'Next.js, TypeScript',
     image: '/projects/todolist.webp',
@@ -29,28 +36,80 @@ const sample: Project[] = [
 ]
 
 describe('FileBox', () => {
-  afterEach(() => {
-    cleanup()
+  beforeEach(() => {
+    vi.useFakeTimers()
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      configurable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    })
   })
 
-  it('stacks hanging folders and opens details from the tab', () => {
-    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+  afterEach(() => {
+    cleanup()
+    vi.useRealTimers()
+  })
 
+  it('places tabs on a 12-column grid with mini game last and a spare slot', () => {
+    render(<FileBox projects={oldSchoolProjects} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    expect(document.querySelector('.file-stack')).not.toBeNull()
-    expect(document.querySelectorAll('.file-folder').length).toBe(3)
+    const folders = [...document.querySelectorAll('.file-folder')]
+    expect(folders).toHaveLength(11)
+    expect(FILE_BOX_TAB_COLUMNS).toBe(12)
+    expect(document.querySelector('.file-tab-spare')).not.toBeNull()
 
-    const tab = screen.getByRole('button', { name: /Simon Game/i })
-    expect(tab).toHaveClass('file-folder-tab')
-    expect(tab).toHaveAttribute('aria-expanded', 'false')
+    const labels = folders.map((folder) =>
+      folder.querySelector('.file-folder-tab-window')?.textContent,
+    )
+    expect(labels).toEqual([
+      'Automated Education',
+      'Depth of Perception',
+      'Fixed Fove',
+      'Super bowl',
+      'Marble game',
+      'ice cream maker',
+      'spreadsheet',
+      'simon game',
+      'social media',
+      'todo list',
+      MINI_GAME_TAB_LABEL,
+    ])
 
+    folders.forEach((folder, i) => {
+      expect((folder as HTMLElement).style.getPropertyValue('--tab-slot')).toBe(String(i))
+    })
+  })
+
+  it('lifts fully before revealing details on open', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const tab = screen.getByRole('button', { name: 'simon game' })
     fireEvent.click(tab)
+
+    const folder = tab.closest('.file-folder')
+    expect(folder).toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
     expect(tab).toHaveAttribute('aria-expanded', 'true')
-    expect(tab.closest('.file-folder')).toHaveClass('is-open')
 
     const panel = document.getElementById(tab.getAttribute('aria-controls')!)
-    expect(panel).not.toBeNull()
+    expect(panel).toHaveAttribute('hidden')
+
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+
+    expect(folder).toHaveClass('is-revealed')
     expect(panel).not.toHaveAttribute('hidden')
     expect(within(panel!).getByText(/Classic memory game/i)).toBeInTheDocument()
     expect(within(panel!).getByRole('link', { name: 'Demo' })).toHaveAttribute(
@@ -63,13 +122,19 @@ describe('FileBox', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const simon = screen.getByRole('button', { name: /Simon Game/i })
-    const todo = screen.getByRole('button', { name: /Todo List/i })
+    const simon = screen.getByRole('button', { name: 'simon game' })
+    const todo = screen.getByRole('button', { name: 'todo list' })
 
     fireEvent.click(simon)
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
     expect(simon).toHaveAttribute('aria-expanded', 'true')
 
     fireEvent.click(todo)
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
     expect(todo).toHaveAttribute('aria-expanded', 'true')
     expect(simon).toHaveAttribute('aria-expanded', 'false')
   })
