@@ -645,6 +645,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 .file-crate-body {
   position: relative;
   min-width: 0;
+  overflow: visible;
   background:
     repeating-linear-gradient(
       90deg,
@@ -745,32 +746,20 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   --tab-h: 1.7rem;
   --lift-out: calc(var(--sheet-h) + 1.25rem);
   --tab-columns: 12;
+  /* Fixed stage height: lift/open never changes the crate layout size. */
+  --stack-stage: calc(
+    var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 2.6rem
+  );
   position: relative;
   /* Behind the front wall; folders never paint over the box lip. */
   z-index: 1;
   width: min(100%, 640px);
   margin: 1.35rem auto 0.35rem;
-  min-height: calc(var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek));
-  /* Leave room so resting sheets tuck under the front wall. */
-  padding-bottom: 2.6rem;
-  /* Room above the crate rim for the full pull-out lift. */
-  padding-top: 0.25rem;
-}
-
-.file-stack.has-lift {
-  /* Reserve space above the resting stack so the pull-out isn't clipped. */
-  padding-top: var(--lift-out);
-  min-height: calc(
-    var(--lift-out) + var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek)
-  );
-  padding-bottom: 1.5rem;
-}
-
-.file-stack.has-reveal {
-  min-height: calc(
-    var(--lift-out) + var(--tab-h) + var(--sheet-h) + 7.5rem +
-      (var(--stack-count, 1) - 1) * var(--peek)
-  );
+  height: var(--stack-stage);
+  min-height: var(--stack-stage);
+  max-height: var(--stack-stage);
+  padding: 0.25rem 0 0;
+  overflow: visible;
 }
 
 .file-folder {
@@ -783,22 +772,23 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   display: flex;
   flex-direction: column;
   color: #1c1915;
-  /* Bodies never capture hover — only the tab button does. */
+  /* Bodies never capture hover until lifted; hit zones handle rest hover. */
   pointer-events: none;
+  transform: translateY(0);
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
-  transition: filter 0.42s ease;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 0.7, 0.25, 1),
+    filter 0.42s ease;
 }
 
 .file-folder.is-lifted {
   /* Stay below .file-crate-front (80) so the wall still covers the lower edge. */
   z-index: calc(var(--stack-count, 12) + 20);
+  transform: translateY(calc(var(--lift-out) * -1));
   filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32));
 }
 
-/*
- * Stable tab hit target: stays put while the sheet lifts, so rising
- * the folder body cannot pull the cursor off the hover target.
- */
+/* Visual name tab — physically part of the folder; rises with it. */
 .file-folder-tab {
   display: flex;
   box-sizing: border-box;
@@ -812,13 +802,40 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(220, 230, 240, 0.62));
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
   color: inherit;
-  font: inherit;
   text-align: left;
-  cursor: pointer;
-  pointer-events: auto;
   position: relative;
   z-index: 6;
   align-self: flex-start;
+  pointer-events: none;
+}
+
+.file-folder.is-lifted .file-folder-tab {
+  pointer-events: auto;
+}
+
+/*
+ * Invisible fixed hit zone at the resting tab slot.
+ * Triggers lift without moving, so the rising tab cannot steal/lose hover.
+ */
+.file-folder-hit {
+  position: absolute;
+  box-sizing: border-box;
+  top: calc((var(--stack-count, 1) - 1 - var(--stack-i, 0)) * var(--peek));
+  left: calc(var(--tab-slot, 0) * 100% / var(--tab-columns, 12));
+  width: calc(100% / var(--tab-columns, 12));
+  height: var(--tab-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 90;
+  pointer-events: auto;
+}
+
+.file-folder-hit:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .file-tab-spare {
@@ -846,13 +863,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   color: #243040;
 }
 
-.file-folder-tab:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.file-folder-tab:hover .file-folder-tab-window,
-.file-folder-tab:focus-visible .file-folder-tab-window {
+.file-folder.is-lifted .file-folder-tab-window {
   background: #fff;
 }
 
@@ -860,7 +871,10 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  position: relative;
+  height: var(--sheet-h);
   min-height: var(--sheet-h);
+  max-height: var(--sheet-h);
   margin-top: -1px;
   padding: 0.65rem 0.7rem 0.75rem;
   border-radius: 2px 2px 5px 5px;
@@ -874,13 +888,8 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
     0 1px 0 rgba(255, 255, 255, 0.32) inset,
     0 10px 16px -12px rgba(0, 0, 0, 0.45);
   pointer-events: none;
-  transform: translateY(0);
-  transition: transform 0.42s cubic-bezier(0.22, 0.7, 0.25, 1);
+  overflow: visible;
   z-index: 1;
-}
-
-.file-folder.is-lifted .file-folder-sheet {
-  transform: translateY(calc(var(--lift-out) * -1));
 }
 
 /* Body stays inert until click-to-open; then links are usable. */
@@ -908,16 +917,18 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 .file-folder.is-revealed .file-folder-sheet > strong,
 .file-folder.is-revealed .file-folder-sheet > .file-folder-meta {
   opacity: 1;
-  max-height: 6rem;
+  max-height: 3.5rem;
   transform: translateY(0);
 }
 
 .file-folder.is-revealed .file-folder-sheet > .file-folder-thumb {
   margin-bottom: 0.15rem;
+  max-height: 3.2rem;
+  height: 3.2rem;
 }
 
 .file-folder.is-revealed .file-folder-sheet > strong {
-  max-height: 2.5rem;
+  max-height: 1.4rem;
 }
 
 .file-folder.tone-1 .file-folder-sheet,
@@ -930,8 +941,13 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   color: rgba(247, 243, 234, 0.82);
 }
 
+/* Absolutely positioned details stage — never grows the crate. */
 .file-folder-panel {
-  margin-top: 0;
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  top: calc(100% + 0.35rem);
+  margin: 0;
   padding: 0;
   max-height: 0;
   opacity: 0;
@@ -941,20 +957,20 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   color: #1c1915;
   border: 0 solid transparent;
   box-shadow: none;
+  z-index: 4;
   transition:
     opacity 0.28s ease,
     max-height 0.28s ease,
-    margin 0.28s ease,
     padding 0.28s ease,
     border-color 0.28s ease,
     box-shadow 0.28s ease;
 }
 
 .file-folder.is-revealed .file-folder-panel:not([hidden]) {
-  margin-top: 0.45rem;
   padding: 0.7rem 0.75rem 0.8rem;
-  max-height: 14rem;
+  max-height: 12rem;
   opacity: 1;
+  overflow: auto;
   border: 1px solid rgba(40, 40, 40, 0.14);
   box-shadow: 0 8px 16px -12px rgba(0, 0, 0, 0.4);
 }
@@ -1007,10 +1023,6 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
     0 10px 16px -12px rgba(0, 0, 0, 0.45);
 }
 
-.file-folder.is-revealed .file-folder-sheet {
-  min-height: calc(var(--sheet-h) + 4.5rem);
-}
-
 html[data-theme="dark"] .file-box-summary,
 html[data-theme="dark"] .file-crate {
   box-shadow:
@@ -1047,7 +1059,9 @@ html[data-theme="dark"] .file-crate {
     --peek: 0.55rem;
     --sheet-h: 7.75rem;
     --lift-out: calc(var(--sheet-h) + 0.85rem);
-    padding-bottom: 2.2rem;
+    --stack-stage: calc(
+      var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 2.2rem
+    );
   }
 
   .file-crate-front {
@@ -1061,7 +1075,6 @@ html[data-theme="dark"] .file-crate {
 
 @media (prefers-reduced-motion: reduce) {
   .file-folder,
-  .file-folder-sheet,
   .file-folder-sheet > .file-folder-thumb,
   .file-folder-sheet > strong,
   .file-folder-sheet > .file-folder-meta,
