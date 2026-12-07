@@ -50,6 +50,8 @@ describe('FileBox', () => {
     expect(document.querySelector('.file-tab-spare')).not.toBeNull()
     expect(document.querySelector('.file-crate-front')).not.toBeNull()
     expect(document.querySelector('.file-crate-face')).toBeNull()
+    expect(document.querySelectorAll('.file-folder-thumb')).toHaveLength(0)
+    expect(document.querySelectorAll('.file-folder-sheet img')).toHaveLength(0)
 
     const labels = folders.map((folder) =>
       folder.querySelector('.file-folder-tab-window')?.textContent,
@@ -73,7 +75,7 @@ describe('FileBox', () => {
     })
   })
 
-  it('opens an accessible dialog with project details on tab click', () => {
+  it('opens a folder-shaped dialog with a larger image and X close on the tab', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
@@ -84,17 +86,33 @@ describe('FileBox', () => {
     expect(tab).toHaveAttribute('aria-expanded', 'true')
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
-    expect(within(dialog).getByRole('heading', { name: 'Simon Game' })).toBeInTheDocument()
+    expect(dialog).toHaveClass('file-dialog')
+    expect(dialog.querySelector('.file-dialog-tab')).not.toBeNull()
+    expect(dialog.querySelector('.file-dialog-sheet')).not.toBeNull()
+
+    const heading = within(dialog).getByRole('heading', { name: 'simon game' })
+    expect(heading).toBeInTheDocument()
+    expect(heading.closest('.file-dialog-tab')).not.toBeNull()
+
+    const close = within(dialog).getByRole('button', { name: 'Close' })
+    expect(close).toHaveAttribute('aria-label', 'Close')
+    expect(close.textContent).toContain('×')
+    expect(close.closest('.file-dialog-tab')).not.toBeNull()
+
+    const thumb = dialog.querySelector('img.file-dialog-thumb')
+    expect(thumb).not.toBeNull()
+    expect(thumb).toHaveAttribute('src', '/projects/simon.webp')
+
     expect(within(dialog).getByText(/Classic memory game/i)).toBeInTheDocument()
     expect(within(dialog).getByRole('link', { name: 'Demo' })).toHaveAttribute(
       'href',
       'https://youtu.be/xqcWQGgMkao',
     )
-    expect(within(dialog).getByRole('button', { name: 'Close' })).toBeInTheDocument()
 
     const folder = tab.closest('.file-folder')
     expect(folder).not.toHaveClass('is-lifted')
     expect(folder).not.toHaveClass('is-revealed')
+    expect(folder?.querySelector('img')).toBeNull()
   })
 
   it('closes the dialog on Escape, Close, and backdrop click, restoring focus', () => {
@@ -130,13 +148,13 @@ describe('FileBox', () => {
 
     fireEvent.click(simon)
     expect(simon).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('heading', { name: 'Simon Game' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'simon game' })).toBeInTheDocument()
 
     fireEvent.click(todo)
     expect(todo).toHaveAttribute('aria-expanded', 'true')
     expect(simon).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByRole('heading', { name: 'Todo List (Next.js)' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Simon Game' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'todo list' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'simon game' })).not.toBeInTheDocument()
   })
 
   it('opens fashion details and can launch the mini game', () => {
@@ -146,7 +164,10 @@ describe('FileBox', () => {
 
     fireEvent.click(screen.getByRole('button', { name: MINI_GAME_TAB_LABEL }))
     const dialog = screen.getByRole('dialog')
-    expect(within(dialog).getByRole('heading', { name: 'Old Portfolio Mini Game' })).toBeInTheDocument()
+    expect(
+      within(dialog).getByRole('heading', { name: MINI_GAME_TAB_LABEL }),
+    ).toBeInTheDocument()
+    expect(dialog.querySelector('.file-dialog-tab')).not.toBeNull()
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Play mini game' }))
     expect(openFashion).toHaveBeenCalledTimes(1)
