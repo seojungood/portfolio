@@ -1,0 +1,49 @@
+# Manual only. Do not enable until Hostinger SSH secrets exist. See docs/DEPLOY.md.
+# Never commit credential values.
+name: Deploy Hostinger (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require secrets
+        env:
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          if [ -z "$HOSTINGER_SSH_HOST" ] || [ -z "$HOSTINGER_SSH_KEY" ]; then
+            echo "Hostinger SSH secrets are not configured. Skipping deploy. See docs/DEPLOY.md."
+            exit 0
+          fi
+          echo "Secrets present — continuing."
+          echo "READY=1" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        if: env.READY == '1'
+      - uses: actions/setup-node@v4
+        if: env.READY == '1'
+        with:
+          node-version: '22'
+          cache: npm
+      - if: env.READY == '1'
+        run: npm ci
+      - if: env.READY == '1'
+        run: npm run build
+      - name: Upload dist over SSH
+        if: env.READY == '1'
+        env:
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p ${HOSTINGER_SSH_PORT:-65002} -o StrictHostKeyChecking=accept-new" \
+            dist/ \
+            "${HOSTINGER_SSH_USER}@${HOSTINGER_SSH_HOST}:${HOSTINGER_REMOTE_PATH}/"
