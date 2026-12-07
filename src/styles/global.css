@@ -87,25 +87,25 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  opacity: 0.22;
+  opacity: 0.14;
   background-image:
     var(--grain),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.03) 0 1px,
-      transparent 1px 7px
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 9px
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(0, 0, 0, 0.04) 0 2px,
-      transparent 2px 11px
+      rgba(0, 0, 0, 0.025) 0 2px,
+      transparent 2px 14px
     );
-  background-size: 128px 128px, auto, auto;
+  background-size: 160px 160px, auto, auto;
   mix-blend-mode: multiply;
 }
 
 html[data-theme="dark"] .desk-surface {
-  opacity: 0.35;
+  opacity: 0.22;
   mix-blend-mode: soft-light;
 }
 
@@ -327,8 +327,8 @@ html[data-theme="dark"] .sticky-note.tone-ink .chip:focus-visible {
     linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
     var(--grain),
     var(--note-y);
-  background-size: auto, 96px 96px, auto;
-  background-blend-mode: soft-light, multiply, normal;
+  background-size: auto, 180px 180px, auto;
+  background-blend-mode: soft-light, soft-light, normal;
   color: #1a1510;
   padding: 1.2rem 1.05rem 1.45rem;
   border-radius: 1px 1px 2px 2px;
