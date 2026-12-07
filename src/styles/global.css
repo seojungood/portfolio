@@ -528,11 +528,19 @@ html[data-theme="dark"] .sticky-note.tone-yellow {
 .aegis-note.is-open {
   grid-column: 1 / -1;
   transform: none;
+  width: 100%;
+  max-width: none;
+  /* Minimal padding so Before/After stills use almost full note width. */
+  padding: 0.9rem 0.45rem 1.05rem;
+}
+
+.aegis-note.is-open .aegis-back {
+  width: 100%;
 }
 
 .arch {
-  margin: 0.5rem 0;
-  padding: 0.7rem;
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.65rem;
   background: #0f161c;
   color: #9fe870;
   border-radius: 4px;
@@ -542,26 +550,29 @@ html[data-theme="dark"] .sticky-note.tone-yellow {
 }
 
 .bench {
-  margin: 0.6rem 0 !important;
+  margin: 0.45rem 0 !important;
 }
 
-/* Compact before/after stills — side by side on desk width, stacked when narrow. */
+/* Before/After stills — large equal columns; stack only on very narrow screens. */
 .aegis-compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
-  margin: 0.65rem 0 0;
-  align-items: start;
+  gap: 0.28rem;
+  margin: 0.4rem 0 0;
+  width: 100%;
+  align-items: stretch;
 }
 
 .aegis-compare-panel {
   margin: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .aegis-compare-panel figcaption {
-  margin: 0 0 0.28rem;
-  font-size: 0.78rem;
+  margin: 0 0 0.2rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   opacity: 0.9;
@@ -570,22 +581,20 @@ html[data-theme="dark"] .sticky-note.tone-yellow {
 .aegis-compare-panel img {
   width: 100%;
   height: auto;
-  max-height: 9.5rem;
+  max-height: none;
   object-fit: contain;
-  object-position: top left;
+  object-position: top center;
   border-radius: 4px;
   display: block;
   background: #0f161c;
+  flex: 1 1 auto;
 }
 
-@media (max-width: 560px) {
+/* Stack only when half-width panels would make the stills hard to read. */
+@media (max-width: 640px) {
   .aegis-compare {
     grid-template-columns: 1fr;
-    gap: 0.45rem;
-  }
-
-  .aegis-compare-panel img {
-    max-height: 8.5rem;
+    gap: 0.35rem;
   }
 }
 

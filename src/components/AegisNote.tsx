@@ -59,8 +59,8 @@ k6: stampede · runaway_client · mixed_traffic`}</pre>
               <img
                 src="/aegis/rls-demo-before.webp"
                 alt="Terminal still: aegis check-rls finding leaky RLS policies"
-                width={360}
-                height={200}
+                width={1320}
+                height={264}
                 loading="lazy"
               />
             </figure>
@@ -69,8 +69,8 @@ k6: stampede · runaway_client · mixed_traffic`}</pre>
               <img
                 src="/aegis/rls-demo-after.webp"
                 alt="Terminal still: aegis check-rls after remediation"
-                width={360}
-                height={200}
+                width={1320}
+                height={264}
                 loading="lazy"
               />
             </figure>
