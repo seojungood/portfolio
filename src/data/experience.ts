@@ -31,18 +31,7 @@ export const timeline: TimelineItem[] = [
     date: 'Jan 2025 – Nov 2026',
     title: 'Software Engineer, Special Projects — ObservePoint',
     subtitle: 'Pleasant Grove, UT / Remote',
-    body: [
-      'Help users govern their websites from behind the scenes.',
-      'Customer API keys — create, rotate, expire, keep the old ones working while you switch.',
-      'Audit/data path work in Java/Kotlin (Spring Boot). Crawls and cookie checks feel snappier.',
-      'Accessibility pass with axe-core / WCAG 2.1 AA on customer-facing screens, plus a process the team can rerun.',
-      'Timezone cleanup across services so clocks stop arguing.',
-      'Support tools for email suppressions and SES diagnostics (rate limits included).',
-      'Site Census: optional custom headers and user agents for trickier crawls.',
-      'Odds and ends: KMS, Secrets Manager, webhook signatures; Angular/TypeScript in admin and onboarding.',
-      'Rule-builder autocomplete that used to drag — loads quick now, without pestering the backend.',
-      'Hackathon 2025 (Most Impactful & People’s Choice): Journey Builder that rebuilds flows from screen recordings.',
-    ],
+    body: ['Help users govern their websites from behind the scenes.'],
     links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
   },
   {
@@ -249,8 +238,5 @@ export const courses: Course[] = [
   },
 ]
 
-/** Short sticky blurbs for the home ObservePoint note — not résumé copy. */
-export const observepointStickyLines = [
-  'Backend · Pleasant Grove / remote.',
-  'Keys, audits, accessibility, and a few platform/security projects.',
-]
+/** Short sticky blurbs for the home ObservePoint note. */
+export const observepointStickyLines = ['Backend · Pleasant Grove / remote.']
