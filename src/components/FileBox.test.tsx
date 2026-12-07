@@ -67,6 +67,7 @@ describe('FileBox', () => {
     expect(folders).toHaveLength(11)
     expect(FILE_BOX_TAB_COLUMNS).toBe(12)
     expect(document.querySelector('.file-tab-spare')).not.toBeNull()
+    expect(document.querySelectorAll('.file-folder-hit')).toHaveLength(11)
 
     const labels = folders.map((folder) =>
       folder.querySelector('.file-folder-tab-window')?.textContent,
@@ -99,26 +100,88 @@ describe('FileBox', () => {
     expect(document.querySelector('.file-crate-front')).not.toBeNull()
     expect(document.querySelector('.file-stack')).not.toBeNull()
 
-    const tab = screen.getByRole('button', { name: 'simon game' })
-    fireEvent.pointerEnter(tab)
-    expect(tab.closest('.file-folder')).toHaveClass('is-lifted')
-    // Front wall remains in the tree in front of the stack for all lift states.
+    const hit = screen.getByRole('button', { name: 'simon game' })
+    fireEvent.pointerEnter(hit)
+    expect(document.querySelector('.file-folder.is-lifted')).not.toBeNull()
     expect(document.querySelector('.file-crate-front')).not.toBeNull()
+  })
+
+  it('lifts the whole folder with its tab from the fixed hit zone', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const hit = screen.getByRole('button', { name: 'simon game' })
+    expect(hit).toHaveClass('file-folder-hit')
+
+    const folder = document.querySelectorAll('.file-folder')[0]
+    const sheet = folder.querySelector('.file-folder-sheet')!
+
+    fireEvent.pointerEnter(sheet)
+    expect(folder).not.toHaveClass('is-lifted')
+
+    fireEvent.pointerEnter(hit)
+    expect(folder).toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
+    // Tab is inside the lifting folder, not the fixed hit control.
+    expect(folder.querySelector('.file-folder-tab')).not.toBeNull()
+    expect(hit.contains(folder.querySelector('.file-folder-tab'))).toBe(false)
+
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+    expect(folder).toHaveClass('is-revealed')
+
+    fireEvent.pointerLeave(hit)
+    act(() => {
+      vi.advanceTimersByTime(90 + 280)
+    })
+    expect(folder).not.toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
+  })
+
+  it('keeps crate layout classes free of lift/reveal size toggles', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const stack = document.querySelector('.file-stack')!
+    const crate = document.querySelector('.file-crate')!
+    expect(stack).not.toHaveClass('has-lift')
+    expect(stack).not.toHaveClass('has-reveal')
+
+    const before = {
+      stackH: getComputedStyle(stack).height,
+      crateH: getComputedStyle(crate).height,
+    }
+
+    const hit = screen.getByRole('button', { name: 'simon game' })
+    fireEvent.pointerEnter(hit)
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+    fireEvent.click(hit)
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+
+    expect(stack).not.toHaveClass('has-lift')
+    expect(stack).not.toHaveClass('has-reveal')
+    expect(getComputedStyle(stack).height).toBe(before.stackH)
+    expect(getComputedStyle(crate).height).toBe(before.crateH)
   })
 
   it('lifts fully before revealing details on open', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const tab = screen.getByRole('button', { name: 'simon game' })
-    fireEvent.click(tab)
+    const hit = screen.getByRole('button', { name: 'simon game' })
+    fireEvent.click(hit)
 
-    const folder = tab.closest('.file-folder')
+    const folder = document.querySelector('.file-folder.is-open')
     expect(folder).toHaveClass('is-lifted')
     expect(folder).not.toHaveClass('is-revealed')
-    expect(tab).toHaveAttribute('aria-expanded', 'true')
+    expect(hit).toHaveAttribute('aria-expanded', 'true')
 
-    const panel = document.getElementById(tab.getAttribute('aria-controls')!)
+    const panel = document.getElementById(hit.getAttribute('aria-controls')!)
     expect(panel).toHaveAttribute('hidden')
 
     act(() => {
@@ -155,50 +218,19 @@ describe('FileBox', () => {
     expect(simon).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('lifts only from the tab hit area, not the folder body', () => {
+  it('keeps an opened folder raised after leaving the hit zone', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const tab = screen.getByRole('button', { name: 'simon game' })
-    const folder = tab.closest('.file-folder')!
-    const sheet = folder.querySelector('.file-folder-sheet')!
-
-    fireEvent.pointerEnter(sheet)
-    expect(folder).not.toHaveClass('is-lifted')
-
-    fireEvent.pointerEnter(tab)
-    expect(folder).toHaveClass('is-lifted')
-    expect(folder).not.toHaveClass('is-revealed')
-
+    const hit = screen.getByRole('button', { name: 'simon game' })
+    fireEvent.click(hit)
     act(() => {
       vi.advanceTimersByTime(420)
     })
-    expect(folder).toHaveClass('is-revealed')
-
-    fireEvent.pointerLeave(tab)
-    act(() => {
-      vi.advanceTimersByTime(90 + 280)
-    })
-    expect(folder).not.toHaveClass('is-lifted')
-    expect(folder).not.toHaveClass('is-revealed')
-    expect(tab).toHaveAttribute('aria-expanded', 'false')
-  })
-
-  it('keeps an opened folder raised after leaving the tab', () => {
-    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
-    fireEvent.click(screen.getByText('Old School Projects'))
-
-    const tab = screen.getByRole('button', { name: 'simon game' })
-    const folder = tab.closest('.file-folder')!
-
-    fireEvent.click(tab)
-    act(() => {
-      vi.advanceTimersByTime(420)
-    })
+    const folder = document.querySelector('.file-folder.is-open')!
     expect(folder).toHaveClass('is-lifted')
-    expect(folder).toHaveClass('is-open')
 
-    fireEvent.pointerLeave(tab)
+    fireEvent.pointerLeave(hit)
     act(() => {
       vi.advanceTimersByTime(90 + 280)
     })
