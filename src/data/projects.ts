@@ -21,14 +21,14 @@ export const featuredProjects: Project[] = [
     featured: true,
     links: [
       { label: 'Demo', href: 'https://www.pantry-helper.com/about' },
-      { label: 'Design doc', href: 'https://github.com/seojungood' },
+      { label: 'Design doc', href: '/docs/PantryHelperDesignDoc.pdf' },
     ],
   },
   {
     id: 'musicmate',
     name: 'MusicMate by Dasoni',
     summary:
-      'Government-supported Android app that helps people with intellectual disabilities discover and train musical abilities.',
+      'Android learning app (gov-backed) for people with intellectual disabilities — music discovery and practice.',
     skills: 'Java, Kotlin, Android Studio, Firebase',
     image: '/projects/musicmate.webp',
     featured: true,
@@ -169,7 +169,10 @@ export const oldSchoolProjects: Project[] = [
     skills: 'Python, Tableau, Tableau Prep',
     image: '/projects/gameday.webp',
     featured: false,
-    links: [],
+    links: [
+      { label: 'White paper', href: '/docs/GameDayWhitePaper.pdf' },
+      { label: 'Infographic', href: '/docs/GameDayInfographic.pdf' },
+    ],
   },
   {
     id: 'social',

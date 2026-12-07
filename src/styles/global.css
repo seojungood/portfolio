@@ -1,19 +1,26 @@
+
 :root {
-  --wall: #ebe4d8;
-  --desk: #c4a574;
-  --desk-edge: #8a6a3f;
-  --ink: #1c1915;
-  --mute: #5c5348;
-  --paper: #fff8ea;
+  --wall: #d9d0c2;
+  --desk: #8b5e3c;
+  --desk-deep: #6e4529;
+  --desk-edge: #4a2e18;
+  --ink: #1a1510;
+  --mute: #5a4a3a;
+  --paper: #f7f1e4;
   --focus: #0b5fff;
-  --note-y: #ffe566;
-  --note-p: #ffd4e5;
-  --note-b: #c8e7ff;
-  --note-g: #d4f5c8;
-  --note-a: #fff1b8;
-  --note-ink: #1f2933;
-  --shadow: rgba(40, 28, 12, 0.28);
-  --topbar: rgba(255, 248, 234, 0.85);
+  --note-y: #f5e27a;
+  --note-p: #f2b8c8;
+  --note-b: #a8d4ef;
+  --note-g: #bfe3a8;
+  --note-a: #f0d9a0;
+  --note-ink: #243040;
+  --note-ink-text: #f4f1ea;
+  --shadow: rgba(35, 22, 10, 0.35);
+  --shadow-soft: rgba(35, 22, 10, 0.18);
+  --topbar: rgba(247, 241, 228, 0.88);
+  --tape: rgba(255, 252, 235, 0.55);
+  --lamp: transparent;
+  --grain: url("/textures/noise.webp");
   --font-hand: "Caveat", "Segoe Print", cursive;
   --font-ui: "Source Sans 3", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -21,21 +28,26 @@
 }
 
 html[data-theme="dark"] {
-  --wall: #2a2430;
-  --desk: #3d3228;
-  --desk-edge: #1a1410;
-  --ink: #f4efe6;
-  --mute: #cbbba6;
-  --paper: #3a322c;
-  --focus: #7eb6ff;
-  --note-y: #e6c84a;
-  --note-p: #d9a0b4;
-  --note-b: #7eafd4;
-  --note-g: #8fc87a;
-  --note-a: #dcc57a;
-  --note-ink: #121820;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --topbar: rgba(26, 20, 16, 0.9);
+  --wall: #121018;
+  --desk: #1c1410;
+  --desk-deep: #120d0a;
+  --desk-edge: #080605;
+  --ink: #f3ebe0;
+  --mute: #c9b59a;
+  --paper: #2a211a;
+  --focus: #ffc978;
+  --note-y: #e2c45a;
+  --note-p: #d49aa8;
+  --note-b: #7eafc8;
+  --note-g: #8fbf78;
+  --note-a: #d4b878;
+  --note-ink: #15202b;
+  --note-ink-text: #f5f0e6;
+  --shadow: rgba(0, 0, 0, 0.65);
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --topbar: rgba(18, 12, 10, 0.92);
+  --tape: rgba(255, 220, 160, 0.28);
+  --lamp: radial-gradient(ellipse 55% 50% at 78% 8%, rgba(255, 196, 110, 0.42), rgba(255, 160, 60, 0.12) 40%, transparent 70%);
   color-scheme: dark;
 }
 
@@ -63,10 +75,64 @@ body {
   margin: 0;
   font-family: var(--font-ui);
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.35), transparent 45%),
-    linear-gradient(180deg, var(--wall) 0%, var(--wall) 38%, var(--desk-edge) 38.15%, var(--desk) 100%);
+  background-color: var(--desk-deep);
+  background-image:
+    var(--lamp),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall) 34%, var(--desk-edge) 34.2%, var(--desk) 55%, var(--desk-deep) 100%);
   background-attachment: fixed;
+}
+
+.desk-surface {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.04) 0 2px,
+      transparent 2px 11px
+    );
+  background-size: 128px 128px, auto, auto;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .desk-surface {
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+}
+
+.lamp-glow {
+  pointer-events: none;
+  position: fixed;
+  top: -10%;
+  right: -5%;
+  width: min(70vw, 720px);
+  height: min(70vh, 620px);
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 210, 130, 0.55), rgba(255, 150, 40, 0.12) 45%, transparent 70%);
+  filter: blur(2px);
+  transition: opacity 0.35s ease;
+}
+
+html[data-theme="dark"] .lamp-glow {
+  opacity: 1;
+}
+
+.site,
+.desk-page,
+.topbar,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -77,6 +143,26 @@ code,
 .mono {
   font-family: var(--font-mono);
 }
+
+.transition-note {
+  margin-top: 0.55rem !important;
+  padding: 0.45rem 0.55rem;
+  border-left: 3px solid #1f6f4a;
+  background: rgba(31, 111, 74, 0.1);
+  font-size: 0.88rem !important;
+  line-height: 1.35;
+}
+
+html[data-theme="dark"] .transition-note {
+  border-left-color: #9fe870;
+  background: rgba(255, 200, 120, 0.12);
+}
+
+.muted-line {
+  color: var(--mute) !important;
+  margin-top: 0.35rem !important;
+}
+
 
 .skip-link {
   position: absolute;
@@ -235,64 +321,122 @@ html[data-theme="dark"] .sticky-note.tone-ink .chip:focus-visible {
 
 .sticky-note {
   position: relative;
-  background: var(--note-y);
-  color: #1c1915;
-  padding: 1.15rem 1rem 1.25rem;
-  border-radius: 2px;
-  box-shadow: 3px 6px 0 var(--shadow);
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--grain),
+    var(--note-y);
+  background-size: auto, 96px 96px, auto;
+  background-blend-mode: soft-light, multiply, normal;
+  color: #1a1510;
+  padding: 1.2rem 1.05rem 1.45rem;
+  border-radius: 1px 1px 2px 2px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 10px 18px -8px var(--shadow),
+    2px 4px 0 var(--shadow-soft);
   transform: rotate(var(--tilt, -2deg));
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  filter: saturate(0.95) contrast(1.02);
+}
+
+.sticky-note.size-sm {
+  max-width: 220px;
+  padding: 1rem 0.9rem 1.15rem;
+}
+.sticky-note.size-lg {
+  min-height: 210px;
 }
 
 html[data-theme="dark"] .sticky-note:not(.tone-ink) {
-  color: #1c1915;
+  color: #1a1510;
+  box-shadow:
+    0 0 0 1px rgba(255, 200, 120, 0.08),
+    0 14px 28px -10px rgba(0, 0, 0, 0.7),
+    0 0 40px -18px rgba(255, 180, 80, 0.35);
 }
 
 .sticky-note:hover,
 .sticky-note:focus-within {
-  transform: rotate(0deg) translateY(-2px);
-  box-shadow: 5px 10px 0 var(--shadow);
+  transform: rotate(calc(var(--tilt, -2deg) * 0.25)) translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 16px 28px -10px var(--shadow),
+    3px 6px 0 var(--shadow-soft);
   z-index: 2;
 }
 
 .sticky-note.tone-pink {
-  background: var(--note-p);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--grain),
+    linear-gradient(180deg, #f8c8d4, var(--note-p));
 }
 .sticky-note.tone-blue {
-  background: var(--note-b);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--grain),
+    linear-gradient(180deg, #c2e3f7, var(--note-b));
 }
 .sticky-note.tone-green {
-  background: var(--note-g);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--grain),
+    linear-gradient(180deg, #d4efbc, var(--note-g));
 }
 .sticky-note.tone-amber {
-  background: var(--note-a);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--grain),
+    linear-gradient(180deg, #f6e2b4, var(--note-a));
 }
 .sticky-note.tone-ink {
-  background: var(--note-ink);
-  color: #f4f7fb;
+  background-image:
+    linear-gradient(160deg, rgba(255, 210, 140, 0.12), transparent 45%),
+    var(--grain),
+    linear-gradient(180deg, #2c3b4d, var(--note-ink));
+  color: var(--note-ink-text);
+  background-blend-mode: screen, soft-light, normal;
 }
 
 .sticky-note.tone-ink .chip {
-  border-color: #f4f7fb;
-  color: #f4f7fb;
+  border-color: var(--note-ink-text);
+  color: var(--note-ink-text);
   background: transparent;
 }
 
 .sticky-note.tone-ink .chip:hover,
 .sticky-note.tone-ink .chip:focus-visible {
-  background: #f4f7fb;
-  color: #1f2933;
+  background: #fff8ea;
+  color: #1a1510;
 }
 
 .tape {
   position: absolute;
-  top: -10px;
+  top: -11px;
   left: 50%;
-  width: 52px;
-  height: 16px;
-  transform: translateX(-50%) rotate(-1deg);
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  width: 58px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent),
+    var(--tape);
+  border: 1px solid rgba(80, 60, 30, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  z-index: 3;
+}
+
+.note-curl {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(225deg, transparent 48%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.18));
+  border-radius: 0 0 2px 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .ribbon {
@@ -301,29 +445,37 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: #9fe870;
-  color: #122018;
-  padding: 0.25rem 0.45rem;
-  border-radius: 4px;
+  background: #c8ef9a;
+  color: #1a2a12;
+  padding: 0.28rem 0.5rem;
+  border-radius: 3px;
   margin-bottom: 0.45rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
 }
 
 .sticky-title {
   font-family: var(--font-hand);
-  font-size: 1.65rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 700;
   margin: 0 0 0.4rem;
-  line-height: 1.1;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
 }
 
 .sticky-title.mono {
   font-family: var(--font-mono);
   font-size: 1.05rem;
+  letter-spacing: 0;
 }
 
 .sticky-note p {
-  margin: 0;
+  margin: 0.28rem 0 0;
   line-height: 1.4;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+}
+
+.sticky-note p:first-of-type {
+  margin-top: 0;
 }
 
 .aegis-note.is-open {
@@ -608,10 +760,22 @@ html[data-theme="dark"] .shoebox {
 }
 
 .timeline-card {
-  background: var(--paper);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 50%),
+    var(--paper);
   padding: 0.85rem 1rem;
   border-radius: 6px;
   box-shadow: 2px 3px 0 var(--shadow);
+}
+
+html[data-theme="dark"] .timeline-card,
+html[data-theme="dark"] .course,
+html[data-theme="dark"] .archive-item,
+html[data-theme="dark"] .fashion {
+  box-shadow:
+    0 0 0 1px rgba(255, 200, 120, 0.06),
+    0 10px 22px -12px rgba(0, 0, 0, 0.75),
+    0 0 28px -16px rgba(255, 180, 80, 0.25);
 }
 
 .timeline-card h3 {

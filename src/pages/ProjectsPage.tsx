@@ -25,6 +25,8 @@ export function ProjectsPage() {
         description="Featured projects and an Old School Projects shoebox from Seojun Chung’s portfolio."
         path="/projects"
       />
+      <div className="desk-surface" aria-hidden="true" />
+      <div className="lamp-glow" aria-hidden="true" />
       <p className="desk-kicker">Past projects</p>
       <h1 className="page-title">Featured notes</h1>
       <div className="desk-grid projects-grid">

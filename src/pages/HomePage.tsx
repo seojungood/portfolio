@@ -2,6 +2,7 @@ import { useOutletContext } from 'react-router-dom'
 import { AegisNote } from '../components/AegisNote'
 import { Seo } from '../components/Seo'
 import { StickyNote } from '../components/StickyNote'
+import { observepointStickyLines } from '../data/experience'
 
 type Ctx = { muted: boolean }
 
@@ -15,18 +16,20 @@ export function HomePage() {
         description="Software engineer. Sticky-note desk portfolio featuring AegisGate, an open-core Go security gateway."
         path="/"
       />
+      <div className="desk-surface" aria-hidden="true" />
+      <div className="lamp-glow" aria-hidden="true" />
       <p className="desk-kicker">Peel &amp; unfold desk</p>
       <h1 className="page-title">Seojun Chung</h1>
       <div className="desk-grid home-grid">
-        <StickyNote title="Seojun Chung" tone="yellow" tilt={-3}>
-          <p>
-            Software engineer with a passion for problem-solving, designing, and
-            creating.
-          </p>
+        <StickyNote title="Seojun Chung" tone="yellow" tilt={-3} size="md">
+          <p>Software engineer at ObservePoint.</p>
         </StickyNote>
 
-        <StickyNote title="ObservePoint" tone="pink" tilt={2}>
-          <p>Software Engineer, Special Projects — web governance for websites.</p>
+        <StickyNote title="ObservePoint" tone="pink" tilt={2} size="lg">
+          <p>Special Projects for now · Pleasant Grove / remote.</p>
+          {observepointStickyLines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
           <div className="chip-row">
             <a
               className="chip"
@@ -39,7 +42,7 @@ export function HomePage() {
           </div>
         </StickyNote>
 
-        <StickyNote title="Find me" tone="blue" tilt={-4} className="contact-note">
+        <StickyNote title="Find me" tone="blue" tilt={-4} className="contact-note" size="sm">
           <div className="chip-row">
             <a
               className="chip"
