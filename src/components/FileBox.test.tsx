@@ -16,7 +16,7 @@ const sample: Project[] = [
   {
     id: 'simon',
     name: 'Simon Game',
-    tabLabel: 'simon game',
+    tabLabel: 'Simon Game',
     summary: 'Classic memory game in Qt/C++.',
     skills: 'Qt Creator, C++',
     image: '/projects/simon.webp',
@@ -26,7 +26,7 @@ const sample: Project[] = [
   {
     id: 'todolist',
     name: 'Todo List (Next.js)',
-    tabLabel: 'todo list',
+    tabLabel: 'Todo List',
     summary: 'Next.js + Prisma learning app.',
     skills: 'Next.js, TypeScript',
     image: '/projects/todolist.webp',
@@ -40,14 +40,14 @@ describe('FileBox', () => {
     cleanup()
   })
 
-  it('places tabs on a 12-column grid with mini game last and a spare slot', () => {
+  it('places Title Case tabs across the full 11-column row', () => {
     render(<FileBox projects={oldSchoolProjects} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
     const folders = [...document.querySelectorAll('.file-folder')]
     expect(folders).toHaveLength(11)
-    expect(FILE_BOX_TAB_COLUMNS).toBe(12)
-    expect(document.querySelector('.file-tab-spare')).not.toBeNull()
+    expect(FILE_BOX_TAB_COLUMNS).toBe(11)
+    expect(document.querySelector('.file-tab-spare')).toBeNull()
     expect(document.querySelector('.file-crate-front')).not.toBeNull()
     expect(document.querySelector('.file-crate-face')).toBeNull()
     expect(document.querySelectorAll('.file-folder-thumb')).toHaveLength(0)
@@ -60,13 +60,13 @@ describe('FileBox', () => {
       'Automated Education',
       'Depth of Perception',
       'Fixed Fove',
-      'Super bowl',
-      'Marble game',
-      'ice cream maker',
-      'spreadsheet',
-      'simon game',
-      'social media',
-      'todo list',
+      'Super Bowl',
+      'Marble Game',
+      'Ice Cream Maker',
+      'Spreadsheet',
+      'Simon Game',
+      'Social Media',
+      'Todo List',
       MINI_GAME_TAB_LABEL,
     ])
 
@@ -75,11 +75,11 @@ describe('FileBox', () => {
     })
   })
 
-  it('opens a folder-shaped dialog with a larger image and X close on the tab', () => {
+  it('opens a folder-shaped dialog with contained image and X close on the tab', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const tab = screen.getByRole('button', { name: 'simon game' })
+    const tab = screen.getByRole('button', { name: 'Simon Game' })
     expect(tab).toHaveAttribute('aria-haspopup', 'dialog')
     fireEvent.click(tab)
 
@@ -89,8 +89,9 @@ describe('FileBox', () => {
     expect(dialog).toHaveClass('file-dialog')
     expect(dialog.querySelector('.file-dialog-tab')).not.toBeNull()
     expect(dialog.querySelector('.file-dialog-sheet')).not.toBeNull()
+    expect(dialog.querySelector('.file-dialog-body')).not.toBeNull()
 
-    const heading = within(dialog).getByRole('heading', { name: 'simon game' })
+    const heading = within(dialog).getByRole('heading', { name: 'Simon Game' })
     expect(heading).toBeInTheDocument()
     expect(heading.closest('.file-dialog-tab')).not.toBeNull()
 
@@ -119,7 +120,7 @@ describe('FileBox', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const tab = screen.getByRole('button', { name: 'simon game' })
+    const tab = screen.getByRole('button', { name: 'Simon Game' })
     tab.focus()
     fireEvent.click(tab)
     expect(screen.getByRole('dialog')).toBeInTheDocument()
@@ -143,18 +144,18 @@ describe('FileBox', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
-    const simon = screen.getByRole('button', { name: 'simon game' })
-    const todo = screen.getByRole('button', { name: 'todo list' })
+    const simon = screen.getByRole('button', { name: 'Simon Game' })
+    const todo = screen.getByRole('button', { name: 'Todo List' })
 
     fireEvent.click(simon)
     expect(simon).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('heading', { name: 'simon game' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Simon Game' })).toBeInTheDocument()
 
     fireEvent.click(todo)
     expect(todo).toHaveAttribute('aria-expanded', 'true')
     expect(simon).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByRole('heading', { name: 'todo list' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'simon game' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Todo List' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Simon Game' })).not.toBeInTheDocument()
   })
 
   it('opens fashion details and can launch the mini game', () => {
