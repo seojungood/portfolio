@@ -33,4 +33,17 @@ describe('AboutPage timeline layout', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Timeline' })).toBeInTheDocument()
     expect(document.querySelector('.timeline')).not.toBeNull()
   })
+
+  it('shows Bayonne with the Basically NYC clarification', () => {
+    render(
+      <MemoryRouter>
+        <AboutPage />
+      </MemoryRouter>,
+    )
+
+    expect(
+      screen.getByText('Bayonne, NJ (Basically NYC) · Software Engineer'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/^Bayonne, NJ · Software Engineer$/)).not.toBeInTheDocument()
+  })
 })

@@ -293,6 +293,13 @@ html[data-theme="dark"] .sticky-note .muted-line {
   color: #3f342a !important;
 }
 
+/* Keep location readable if it wraps on narrow sticky notes. */
+.about-location {
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
 .chip-row {
   display: flex;
   flex-wrap: wrap;

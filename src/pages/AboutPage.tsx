@@ -18,7 +18,9 @@ export function AboutPage() {
       <p className="desk-kicker">About</p>
       <StickyNote title="Hello again" tone="yellow" tilt={-2} className="about-intro">
         <p>My name is Seojun Chung.</p>
-        <p className="muted-line">Bayonne, NJ · Software Engineer</p>
+        <p className="muted-line about-location">
+          Bayonne, NJ (Basically NYC) · Software Engineer
+        </p>
       </StickyNote>
 
       <h2 className="page-title">Timeline</h2>
