@@ -1,0 +1,242 @@
+export type TimelineKind = 'work' | 'school' | 'certificate'
+
+export type TimelineItem = {
+  id: string
+  kind: TimelineKind
+  date: string
+  title: string
+  subtitle?: string
+  body: string[]
+  links?: { label: string; href: string }[]
+  /** Shown as a callout under the card when set. */
+  note?: string
+}
+
+/**
+ * Content grounded in the uploaded résumé, paraphrased for the desk UI.
+ */
+export const timeline: TimelineItem[] = [
+  {
+    id: 'observepoint-backend',
+    kind: 'work',
+    date: 'Dec 2026 – Present',
+    title: 'Software Engineer, Backend — ObservePoint',
+    subtitle: 'Pleasant Grove, UT / Remote',
+    body: ['Help users govern their websites from the back.'],
+    links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
+  },
+  {
+    id: 'observepoint',
+    kind: 'work',
+    date: 'Jan 2025 – Nov 2026',
+    title: 'Software Engineer, Special Projects — ObservePoint',
+    subtitle: 'Pleasant Grove, UT / Remote',
+    body: ['Help users govern their websites in a special way'],
+    links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
+  },
+  {
+    id: 'innosys',
+    kind: 'work',
+    date: 'Feb 2024 – Dec 2024',
+    title: 'Full Stack Intern — InnoSys, Inc. (iLumens LLC)',
+    subtitle: 'Salt Lake City, UT',
+    body: [
+      'Django APIs for building IoT data — a few hundred devices, plenty of daily events.',
+      'Schemas and live pipelines so facility dashboards stay light on their feet.',
+    ],
+    links: [{ label: 'iLumens', href: 'https://www.ilumens.com/' }],
+  },
+  {
+    id: 'dasoni',
+    kind: 'work',
+    date: 'Jun 2024 – Sep 2024',
+    title: 'Android Developer — Dasoni Co., Ltd.',
+    subtitle: 'Remote, South Korea',
+    body: [
+      'Firebase sync for MusicMate — a government-backed learning app for people with intellectual disabilities.',
+      'Compose UI and Android accessibility bits so the flows stay usable.',
+    ],
+    links: [
+      {
+        label: 'Figma',
+        href: 'https://www.figma.com/design/l879seOVPf0LIijH7miIE3/%EB%AE%A4%EC%A7%81%EB%A9%94%EC%9D%B4%ED%8A%B8?node-id=0-1',
+      },
+    ],
+  },
+  {
+    id: 'utah',
+    kind: 'school',
+    date: 'Aug 2020 – Dec 2024',
+    title: 'University of Utah, Salt Lake City',
+    subtitle: 'B.S. Computer Science',
+    body: [],
+  },
+  {
+    id: 'gemini',
+    kind: 'certificate',
+    date: 'August 2024',
+    title: 'Google Gemini API Competition',
+    subtitle: 'Automated Education Program — .NET (C#), MsSQL',
+    body: [
+      'Upload notes or PDFs, pull out vocab, make practice quizzes.',
+      'Shared-notebook idea on top of Gemini.',
+    ],
+  },
+  {
+    id: 'gameday',
+    kind: 'certificate',
+    date: 'February 24, 2023',
+    title: 'Super Bowl Game Day Analytics Challenge',
+    subtitle: 'Certificate of Participation — Information Systems',
+    body: [
+      'Looked at Super Bowl ad tweets in Python for sentiment and ad spend signal.',
+      'Tableau boards for the judges.',
+    ],
+  },
+  {
+    id: 'goldman',
+    kind: 'certificate',
+    date: 'January 8, 2023',
+    title: 'Goldman Sachs Fintech Engineering Virtual Experience Program',
+    subtitle: 'Certificate of Completion',
+    body: ['Crypto basics and password-cracking lab work (HashCat).'],
+  },
+  {
+    id: 'dpque',
+    kind: 'work',
+    date: '2021 – 2023',
+    title: 'Software QC Intern — DPQUE LLC',
+    subtitle: 'Orem, UT',
+    body: [
+      'QC on DPQUE digital signage and Crown Certificate sites.',
+      'Found bugs, tested features, sat with product and engineering.',
+    ],
+    links: [
+      { label: 'DPQUE', href: 'https://www.dpque.com/' },
+      { label: 'Crown Certificate', href: 'https://www.crowncertificate.com/' },
+    ],
+  },
+  {
+    id: 'orem-hs',
+    kind: 'school',
+    date: '2016 – 2020',
+    title: 'Orem High School, Orem, UT',
+    subtitle: 'High School Diploma',
+    body: [],
+  },
+]
+
+/** Skills from the uploaded résumé, grouped for sticky notes. */
+export const skills = {
+  languages: 'Java, Kotlin, TypeScript, JavaScript, Python, SQL, C/C++, C#',
+  frameworks: 'Spring Boot, Angular, React, Node.js, Django, Jetpack Compose',
+  dataCloud:
+    'AWS, Docker, CircleCI, GCP, PostgreSQL, MySQL, MSSQL, Firebase, REST, OpenAPI/Swagger, CI/CD',
+  tools: 'axe-core, WCAG 2.1 AA, New Relic, encryption, webhook security',
+}
+
+export type Course = { course: string; description: string }
+
+export const courses: Course[] = [
+  {
+    course: 'CS 5360 - Virtual Reality',
+    description:
+      'C#, Unity — VR interfaces, tracking, networking, telerobotics.',
+  },
+  {
+    course: 'CS 4530 - Mobile App Programming',
+    description:
+      'Kotlin, Android Studio — layouts, persistence, networking, OpenGL.',
+  },
+  {
+    course: 'CS 4500 - Senior Capstone Project',
+    description: 'Team project, demos, and write-ups.',
+  },
+  {
+    course: 'CS 4440 - Computer Security',
+    description: 'Crypto, protocols, threats and defenses.',
+  },
+  {
+    course: 'CS 4400 - Computer Systems',
+    description: 'C, Assembly — performance, memory, concurrency, networking.',
+  },
+  {
+    course: 'CS 4150 - Algorithms',
+    description: 'Graphs, heaps, DP, complexity past CS 2420.',
+  },
+  {
+    course: 'CS 4000 - Senior Capstone Design',
+    description: 'Planning and prototype ahead of CS 4500.',
+  },
+  {
+    course: 'CS 3810 - Computer Organization',
+    description: 'MIPS, pipelining, memory, I/O.',
+  },
+  {
+    course: 'CS 3540 - Designing Human-Centered Systems',
+    description: 'Prototyping, evaluation, accessibility.',
+  },
+  {
+    course: 'CS 3520 - Programming Languages',
+    description: 'Interpreters, scope, types (Shplait / DrRacket).',
+  },
+  {
+    course: 'CS 3505 - Software Practices 2',
+    description: 'C++, Qt — team agile project.',
+  },
+  {
+    course: 'CS 3500 - Software Practice',
+    description: 'C#, MAUI — bigger systems and team process.',
+  },
+  {
+    course: 'CS 3390 - Ethics in Data Science',
+    description: 'Ethics along the data pipeline.',
+  },
+  {
+    course: 'CS 3100 - Models of Computation',
+    description: 'Automata, Turing machines, SAT.',
+  },
+  {
+    course: 'CS 3130 - Engineering Probability and Statistics',
+    description: 'Probability and stats for engineering.',
+  },
+  {
+    course: 'CS 3020 - Research Forum',
+    description: 'Talks on open problems in CS.',
+  },
+  {
+    course: 'CS 3011 - Industry Forum',
+    description: 'Industry guests on careers and practice.',
+  },
+  {
+    course: 'CS 2420 - Algorithms & Data Structures',
+    description: 'Java — classic algorithms and structures.',
+  },
+  {
+    course: 'CS 2100 - Discrete Structures',
+    description: 'Logic, sets, graphs, induction.',
+  },
+  {
+    course: 'CS 1410 - Object-Oriented Programming',
+    description: 'Java OOP.',
+  },
+  {
+    course: 'CS 1030 - Foundation of CS',
+    description: 'How computers and programs fit together.',
+  },
+  {
+    course: 'MATH 1210 - Calculus 1',
+    description: 'Derivatives and integrals.',
+  },
+  {
+    course: 'MATH 1220 - Calculus 2',
+    description: 'Integration techniques and series.',
+  },
+  {
+    course: 'MATH 2270 - Linear Algebra',
+    description: 'Linear systems, eigenvalues, least squares.',
+  },
+]
+
+/** Home ObservePoint sticky body — single line; About timeline keeps its own role bullets. */
+export const observepointStickyBody = 'Help users govern their websites'
