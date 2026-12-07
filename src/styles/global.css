@@ -545,22 +545,48 @@ html[data-theme="dark"] .sticky-note.tone-yellow {
   margin: 0.6rem 0 !important;
 }
 
-.cast {
-  margin: 0.6rem 0 0;
+/* Compact before/after stills — side by side on desk width, stacked when narrow. */
+.aegis-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin: 0.65rem 0 0;
+  align-items: start;
 }
 
-.cast img {
+.aegis-compare-panel {
+  margin: 0;
+  min-width: 0;
+}
+
+.aegis-compare-panel figcaption {
+  margin: 0 0 0.28rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+.aegis-compare-panel img {
   width: 100%;
   height: auto;
+  max-height: 9.5rem;
+  object-fit: contain;
+  object-position: top left;
   border-radius: 4px;
   display: block;
   background: #0f161c;
 }
 
-.cast figcaption {
-  font-size: 0.78rem;
-  opacity: 0.85;
-  margin-top: 0.25rem;
+@media (max-width: 560px) {
+  .aegis-compare {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .aegis-compare-panel img {
+    max-height: 8.5rem;
+  }
 }
 
 .project-thumb {

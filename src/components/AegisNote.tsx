@@ -53,26 +53,28 @@ k6: stampede · runaway_client · mixed_traffic`}</pre>
             <strong>86% fewer upstream calls</strong> under a stampede (real k6
             runs vs mock upstream <code>/calls</code>).
           </p>
-          <figure className="cast">
-            <img
-              src="/aegis/rls-demo-before.webp"
-              alt="Terminal recording still: aegis check-rls finding leaky RLS policies"
-              width={720}
-              height={400}
-              loading="lazy"
-            />
-            <figcaption>Before — findings on a vulnerable seed.</figcaption>
-          </figure>
-          <figure className="cast">
-            <img
-              src="/aegis/rls-demo-after.webp"
-              alt="Terminal recording still: aegis check-rls after remediation"
-              width={720}
-              height={400}
-              loading="lazy"
-            />
-            <figcaption>After — clean pass.</figcaption>
-          </figure>
+          <div className="aegis-compare" role="group" aria-label="RLS check before and after">
+            <figure className="aegis-compare-panel">
+              <figcaption>Before</figcaption>
+              <img
+                src="/aegis/rls-demo-before.webp"
+                alt="Terminal still: aegis check-rls finding leaky RLS policies"
+                width={360}
+                height={200}
+                loading="lazy"
+              />
+            </figure>
+            <figure className="aegis-compare-panel">
+              <figcaption>After</figcaption>
+              <img
+                src="/aegis/rls-demo-after.webp"
+                alt="Terminal still: aegis check-rls after remediation"
+                width={360}
+                height={200}
+                loading="lazy"
+              />
+            </figure>
+          </div>
           <div className="chip-row">
             <button type="button" className="chip" onClick={flip} aria-expanded={true}>
               Flip back
@@ -84,12 +86,6 @@ k6: stampede · runaway_client · mixed_traffic`}</pre>
               rel="noreferrer"
             >
               Repo / README
-            </a>
-            <a className="chip" href="/aegis/rls-demo-before.cast" download>
-              Before .cast
-            </a>
-            <a className="chip" href="/aegis/rls-demo-after.cast" download>
-              After .cast
             </a>
           </div>
         </div>
