@@ -792,7 +792,6 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 }
 
 .file-folder {
-  --lift: 0px;
   position: absolute;
   left: 0;
   right: 0;
@@ -802,19 +801,21 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   display: flex;
   flex-direction: column;
   color: #1c1915;
-  transform: translateY(var(--lift));
-  transition:
-    transform 0.42s cubic-bezier(0.22, 0.7, 0.25, 1),
-    filter 0.42s ease;
+  /* Bodies never capture hover — only the tab button does. */
+  pointer-events: none;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  transition: filter 0.42s ease;
 }
 
 .file-folder.is-lifted {
-  --lift: calc(var(--lift-out) * -1);
   z-index: calc(var(--stack-count, 12) + 40);
   filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32));
 }
 
+/*
+ * Stable tab hit target: stays put while the sheet lifts, so rising
+ * the folder body cannot pull the cursor off the hover target.
+ */
 .file-folder-tab {
   display: flex;
   box-sizing: border-box;
@@ -831,7 +832,9 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  z-index: 2;
+  pointer-events: auto;
+  position: relative;
+  z-index: 6;
   align-self: flex-start;
 }
 
@@ -887,6 +890,19 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.32) inset,
     0 10px 16px -12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 0.42s cubic-bezier(0.22, 0.7, 0.25, 1);
+  z-index: 1;
+}
+
+.file-folder.is-lifted .file-folder-sheet {
+  transform: translateY(calc(var(--lift-out) * -1));
+}
+
+/* Body stays inert until click-to-open; then links are usable. */
+.file-folder.is-open .file-folder-sheet {
+  pointer-events: auto;
 }
 
 /* Details stay collapsed until the lift finishes (is-revealed). */
@@ -1062,6 +1078,7 @@ html[data-theme="dark"] .file-crate {
 
 @media (prefers-reduced-motion: reduce) {
   .file-folder,
+  .file-folder-sheet,
   .file-folder-sheet > .file-folder-thumb,
   .file-folder-sheet > strong,
   .file-folder-sheet > .file-folder-meta,
