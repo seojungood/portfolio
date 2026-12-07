@@ -90,6 +90,22 @@ describe('FileBox', () => {
     })
   })
 
+  it('keeps folders behind the front wall and omits the end-panel face', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    expect(document.querySelector('.file-crate-face')).toBeNull()
+    expect(document.querySelector('.file-crate-handle')).toBeNull()
+    expect(document.querySelector('.file-crate-front')).not.toBeNull()
+    expect(document.querySelector('.file-stack')).not.toBeNull()
+
+    const tab = screen.getByRole('button', { name: 'simon game' })
+    fireEvent.pointerEnter(tab)
+    expect(tab.closest('.file-folder')).toHaveClass('is-lifted')
+    // Front wall remains in the tree in front of the stack for all lift states.
+    expect(document.querySelector('.file-crate-front')).not.toBeNull()
+  })
+
   it('lifts fully before revealing details on open', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
