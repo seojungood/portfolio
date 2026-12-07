@@ -73,7 +73,7 @@ export const featuredProjects: Project[] = [
 
 /**
  * Old School file-box order (front/left → back/right).
- * 11 filled slots on a 12-column tab grid; slot 12 is empty/spare.
+ * 11 filled tabs span the full crate row (no spare gap).
  * Dropped from the box (not on Seojun’s list): Android Drawing App.
  */
 export const oldSchoolProjects: Project[] = [
@@ -127,7 +127,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'gameday',
     name: 'Super Bowl Twitter Analysis',
-    tabLabel: 'Super bowl',
+    tabLabel: 'Super Bowl',
     summary: 'Game Day Analytics Challenge — sentiment and ROAS insights.',
     skills: 'Python, Tableau, Tableau Prep',
     image: '/projects/gameday.webp',
@@ -140,7 +140,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'marble',
     name: 'Android Marble Game',
-    tabLabel: 'Marble game',
+    tabLabel: 'Marble Game',
     summary: 'Sensor-driven marble maze.',
     skills: 'Android Studio, Kotlin',
     image: '/projects/marble.webp',
@@ -150,7 +150,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'icecream',
     name: 'Icecream Making Tutorial',
-    tabLabel: 'ice cream maker',
+    tabLabel: 'Ice Cream Maker',
     summary: 'Physics tutorial game with Box2D.',
     skills: 'Qt Creator, C++, Box2D',
     image: '/projects/icecream.webp',
@@ -166,7 +166,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'spreadsheet',
     name: 'Spreadsheet',
-    tabLabel: 'spreadsheet',
+    tabLabel: 'Spreadsheet',
     summary: 'C# / MAUI spreadsheet engine.',
     skills: 'C#, MAUI, XAML',
     image: '/projects/spreadsheet.webp',
@@ -182,7 +182,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'simon',
     name: 'Simon Game',
-    tabLabel: 'simon game',
+    tabLabel: 'Simon Game',
     summary: 'Classic memory game in Qt/C++.',
     skills: 'Qt Creator, C++',
     image: '/projects/simon.webp',
@@ -192,7 +192,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'social',
     name: 'Social Media App',
-    tabLabel: 'social media',
+    tabLabel: 'Social Media',
     summary: 'Learning project with Firebase.',
     skills: 'TypeScript, React, HTML/CSS, Firebase',
     image: '/projects/social.webp',
@@ -208,7 +208,7 @@ export const oldSchoolProjects: Project[] = [
   {
     id: 'todolist',
     name: 'Todo List (Next.js)',
-    tabLabel: 'todo list',
+    tabLabel: 'Todo List',
     summary: 'Next.js + Prisma learning app.',
     skills: 'Next.js, TypeScript, Prisma, Tailwind CSS',
     image: '/projects/todolist.webp',
@@ -221,7 +221,7 @@ export const oldSchoolProjects: Project[] = [
 ]
 
 /** Mini-game tab label for the Old School box (fashion show). */
-export const MINI_GAME_TAB_LABEL = 'mini game'
+export const MINI_GAME_TAB_LABEL = 'Mini Game'
 
-/** 12-column hanging-tab grid; last slot is empty/spare. */
-export const FILE_BOX_TAB_COLUMNS = 12
+/** 11 equal hanging tabs fill the crate row width. */
+export const FILE_BOX_TAB_COLUMNS = 11

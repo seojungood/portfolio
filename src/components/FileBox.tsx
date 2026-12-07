@@ -204,11 +204,6 @@ export function FileBox({ projects, muted, openFashion }: Props) {
               )
             })}
 
-            <div
-              className="file-tab-spare"
-              aria-hidden="true"
-              style={{ '--tab-slot': FILE_BOX_TAB_COLUMNS - 1 } as CSSProperties}
-            />
           </div>
 
           {/* Front wall: folders sit behind this lip (kept from fb376d2, no motion). */}

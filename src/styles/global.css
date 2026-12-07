@@ -548,7 +548,6 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 }
 
 /* Old School blue plastic hanging-folder crate — static tabs + modal details. */
-/* Old School blue plastic hanging-folder crate — static tabs + modal details. */
 .file-box {
   --crate-blue: #2f78b8;
   --crate-blue-deep: #1f5f96;
@@ -739,17 +738,18 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 .file-stack {
   --peek: 0.94rem;
   --sheet-h: 11rem;
-  /* Taller tabs so larger 2-line labels fit without overlap. */
-  --tab-h: 2.65rem;
-  --tab-columns: 12;
+  /* Room for 2-line Title Case labels with padding. */
+  --tab-h: 2.75rem;
+  --tab-columns: 11;
   --stack-stage: calc(
     var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 3.4rem
   );
   position: relative;
   /* Stay below .file-crate-front (80) so the wall covers the lower sheet edge. */
   z-index: 1;
-  width: min(100%, 832px);
-  margin: 1.55rem auto 0.4rem;
+  /* Span the full crate row so all 11 tabs fill edge-to-edge. */
+  width: 100%;
+  margin: 1.55rem 0 0.4rem;
   height: var(--stack-stage);
   min-height: var(--stack-stage);
   max-height: var(--stack-stage);
@@ -763,7 +763,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   right: 0;
   /* Front (slot 0) sits lowest with highest z; rear tabs peek above. */
   top: calc((var(--stack-count, 1) - 1 - var(--stack-i, 0)) * var(--peek));
-  z-index: calc(var(--stack-count, 12) - var(--stack-i, 0));
+  z-index: calc(var(--stack-count, 11) - var(--stack-i, 0));
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -775,20 +775,20 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   pointer-events: auto;
   display: flex;
   box-sizing: border-box;
-  width: calc(100% / var(--tab-columns, 12));
+  width: calc(100% / var(--tab-columns, 11));
   height: var(--tab-h);
-  margin-left: calc(var(--tab-slot, 0) * 100% / var(--tab-columns, 12));
-  padding: 0.12rem 0.1rem 0.14rem;
+  margin-left: calc(var(--tab-slot, 0) * 100% / var(--tab-columns, 11));
+  padding: 0.2rem 0.28rem 0.22rem;
   border-radius: 5px 5px 0 0;
   border: 1px solid rgba(120, 140, 160, 0.55);
   border-bottom: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(220, 230, 240, 0.62));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(232, 238, 245, 0.78));
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
   align-self: flex-start;
   position: relative;
   z-index: 2;
   cursor: pointer;
-  color: inherit;
+  color: #1a1510;
   font: inherit;
   text-align: left;
 }
@@ -800,21 +800,21 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding: 0.08rem 0.1rem;
+  padding: 0.12rem 0.18rem;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.78);
-  /* Bumped from 0.72rem — wrap to 2 lines for long labels. */
-  font-size: 0.9rem;
+  /* Opaque light label plate — WCAG AA vs dark ink on every folder. */
+  background: #fff8ec;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
   text-align: center;
   white-space: normal;
   overflow: hidden;
   overflow-wrap: break-word;
   word-break: normal;
   hyphens: manual;
-  color: #243040;
+  color: #1a1510;
 }
 
 .file-folder-tab:focus-visible {
@@ -825,7 +825,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 
 .file-folder-tab:hover .file-folder-tab-window,
 .file-folder-tab:focus-visible .file-folder-tab-window {
-  background: #fff;
+  background: #ffffff;
 }
 
 .file-folder-sheet {
@@ -856,37 +856,10 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
     0 10px 16px -12px rgba(0, 0, 0, 0.45);
 }
 
-.file-tab-spare {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(100% / var(--tab-columns, 12));
-  margin-left: calc(var(--tab-slot, 11) * 100% / var(--tab-columns, 12));
-  height: var(--tab-h);
-  pointer-events: none;
-}
-
 .file-folder-meta {
-  font-size: 0.78rem;
-  color: #5c5348;
-  line-height: 1.3;
-}
-
-html[data-theme="dark"] .file-folder.tone-1 .file-folder-meta,
-html[data-theme="dark"] .file-folder.tone-2 .file-folder-meta,
-html[data-theme="dark"] .file-dialog.tone-1 .file-folder-meta,
-html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
-  color: rgba(244, 239, 230, 0.82);
-}
-
-.file-dialog.tone-1 .file-dialog-sheet,
-.file-dialog.tone-2 .file-dialog-sheet {
-  color: #f4efe6;
-}
-
-.file-dialog.tone-1 .file-folder-meta,
-.file-dialog.tone-2 .file-folder-meta {
-  color: rgba(244, 239, 230, 0.85);
+  font-size: 0.82rem;
+  color: var(--folder-muted, #3d342c);
+  line-height: 1.35;
 }
 
 /* Instant folder-shaped modal — no enter/exit animation. */
@@ -897,21 +870,31 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: 1rem;
+  overflow-y: auto;
   background: rgba(12, 18, 28, 0.55);
 }
 
 .file-dialog {
+  /* AA ink tokens: body content always sits on cream paper. */
+  --folder-ink: #1a1510;
+  --folder-muted: #3d342c;
+  --folder-paper: #fff8ec;
+  --folder-chip-bg: #ffffff;
+  --folder-chip-ink: #1a1510;
+  --folder-chip-border: #1a1510;
   box-sizing: border-box;
-  width: min(100%, 42rem);
-  max-height: min(92vh, 48rem);
+  width: min(100%, 38rem);
+  max-height: min(90vh, 44rem);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  overflow: visible;
+  overflow: hidden;
+  min-height: 0;
+  margin: auto;
   padding: 0;
   background: transparent;
-  color: var(--ink, #1c1915);
+  color: var(--folder-ink);
   border: 0;
   box-shadow: none;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
@@ -922,17 +905,15 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
   align-items: center;
   gap: 0.45rem;
   box-sizing: border-box;
-  width: min(100%, 16.5rem);
+  flex: 0 0 auto;
+  width: min(100%, 17rem);
   margin: 0;
   padding: 0.45rem 0.55rem 0.4rem 0.7rem;
   border-radius: 10px 10px 0 0;
   border: 1px solid rgba(40, 40, 40, 0.22);
   border-bottom: 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--folder, #f0e2c4) 70%, white),
-    color-mix(in srgb, var(--folder, #f0e2c4) 92%, white)
-  );
+  /* Light tab plate — same AA ink on every folder color / theme. */
+  background: var(--folder-paper);
   position: relative;
   z-index: 2;
 }
@@ -944,12 +925,7 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
   font-size: 1.05rem;
   line-height: 1.2;
   font-weight: 800;
-  color: #1c1915;
-}
-
-.file-dialog.tone-1 .file-dialog-title,
-.file-dialog.tone-2 .file-dialog-title {
-  color: #f4efe6;
+  color: var(--folder-ink);
 }
 
 .file-dialog-close {
@@ -967,16 +943,9 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
   font-size: 1.45rem;
   line-height: 1;
   border-radius: 6px;
-  border: 1px solid rgba(40, 40, 40, 0.28);
-  background: rgba(255, 255, 255, 0.55);
-  color: #1c1915;
-}
-
-.file-dialog.tone-1 .file-dialog-close,
-.file-dialog.tone-2 .file-dialog-close {
-  background: rgba(0, 0, 0, 0.22);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #f4efe6;
+  border: 1.5px solid var(--folder-ink);
+  background: var(--folder-chip-bg);
+  color: var(--folder-ink);
 }
 
 .file-dialog-close:focus-visible {
@@ -986,8 +955,10 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
 
 .file-dialog-sheet {
   box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
   margin-top: -1px;
-  padding: 0.7rem 0.7rem 1rem;
+  padding: 0.65rem;
   border-radius: 0 12px 12px 12px;
   border: 1px solid rgba(40, 40, 40, 0.22);
   background: linear-gradient(
@@ -995,36 +966,77 @@ html[data-theme="dark"] .file-dialog.tone-2 .file-folder-meta {
     color-mix(in srgb, var(--folder, #f0e2c4) 88%, white),
     var(--folder, #f0e2c4)
   );
-  overflow: auto;
-  max-height: min(82vh, 42rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .file-dialog-body {
   display: grid;
   gap: 0.7rem;
+  padding: 0.85rem 0.9rem 1rem;
+  border-radius: 8px;
+  background: var(--folder-paper);
+  color: var(--folder-ink);
+  border: 1px solid rgba(26, 21, 16, 0.18);
 }
 
 .file-dialog-body p {
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.45;
+  color: var(--folder-ink);
+}
+
+.file-dialog-body .file-folder-meta {
+  color: var(--folder-muted);
 }
 
 .file-dialog-thumb {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  max-height: min(62vh, 28rem);
-  object-fit: cover;
+  max-height: min(28vh, 12.5rem);
+  object-fit: contain;
   object-position: center;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(40, 40, 40, 0.15);
+  background: rgba(26, 21, 16, 0.06);
+  border: 1px solid rgba(26, 21, 16, 0.12);
 }
 
 .file-dialog-body .chip-row {
   margin-top: 0.15rem;
+}
+
+/* Force AA chip contrast inside the modal paper (day + night). */
+.file-dialog .chip,
+.file-dialog .chip-btn {
+  background: var(--folder-chip-bg);
+  color: var(--folder-chip-ink);
+  border-color: var(--folder-chip-border);
+}
+
+.file-dialog .chip:hover,
+.file-dialog .chip:focus-visible,
+.file-dialog .chip-btn:hover,
+.file-dialog .chip-btn:focus-visible {
+  background: var(--folder-ink);
+  color: var(--folder-paper);
+}
+
+html[data-theme="dark"] .file-dialog .chip,
+html[data-theme="dark"] .file-dialog .chip-btn {
+  background: var(--folder-chip-bg);
+  color: var(--folder-chip-ink);
+  border-color: var(--folder-chip-border);
+}
+
+html[data-theme="dark"] .file-dialog .chip:hover,
+html[data-theme="dark"] .file-dialog .chip:focus-visible,
+html[data-theme="dark"] .file-dialog .chip-btn:hover,
+html[data-theme="dark"] .file-dialog .chip-btn:focus-visible {
+  background: var(--folder-ink);
+  color: var(--folder-paper);
 }
 
 html[data-theme="dark"] .file-box-summary,
@@ -1051,18 +1063,20 @@ html[data-theme="dark"] .file-crate {
   .file-stack {
     /* Keep desktop tab widths; scroll horizontally on narrow screens. */
     width: 100%;
-    min-width: 832px;
+    min-width: 780px;
     overflow-x: auto;
     overflow-y: visible;
     -webkit-overflow-scrolling: touch;
   }
 
   .file-folder-tab-window {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
+    padding: 0.1rem 0.16rem;
   }
 
   .file-dialog {
-    width: min(100%, 26rem);
+    width: min(100%, 24rem);
+    max-height: min(88vh, 40rem);
   }
 
   .file-dialog-tab {
@@ -1070,7 +1084,7 @@ html[data-theme="dark"] .file-crate {
   }
 
   .file-dialog-thumb {
-    max-height: min(46vh, 18rem);
+    max-height: min(30vh, 12rem);
   }
 }
 
@@ -1078,11 +1092,11 @@ html[data-theme="dark"] .file-crate {
   .file-stack {
     --peek: 0.72rem;
     --sheet-h: 9.5rem;
-    --tab-h: 2.55rem;
+    --tab-h: 2.6rem;
     --stack-stage: calc(
       var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 2.8rem
     );
-    min-width: 780px;
+    min-width: 720px;
   }
 
   .file-crate-front {
@@ -1090,7 +1104,7 @@ html[data-theme="dark"] .file-crate {
   }
 
   .file-folder-tab-window {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
 
   .file-dialog-title {

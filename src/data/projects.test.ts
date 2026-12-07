@@ -12,23 +12,23 @@ describe('project inventory', () => {
     expect(featuredProjects.every((p) => p.featured)).toBe(true)
   })
 
-  it('orders Old School projects for the 12-column file box', () => {
-    expect(FILE_BOX_TAB_COLUMNS).toBe(12)
+  it('orders Old School projects for the 11-tab file box', () => {
+    expect(FILE_BOX_TAB_COLUMNS).toBe(11)
     expect(oldSchoolProjects).toHaveLength(10)
     expect(oldSchoolProjects.every((p) => !p.featured)).toBe(true)
     expect(oldSchoolProjects.map((p) => p.tabLabel)).toEqual([
       'Automated Education',
       'Depth of Perception',
       'Fixed Fove',
-      'Super bowl',
-      'Marble game',
-      'ice cream maker',
-      'spreadsheet',
-      'simon game',
-      'social media',
-      'todo list',
+      'Super Bowl',
+      'Marble Game',
+      'Ice Cream Maker',
+      'Spreadsheet',
+      'Simon Game',
+      'Social Media',
+      'Todo List',
     ])
-    expect(MINI_GAME_TAB_LABEL).toBe('mini game')
+    expect(MINI_GAME_TAB_LABEL).toBe('Mini Game')
     // Dropped from the box (not on Seojun’s ordered list).
     expect(oldSchoolProjects.some((p) => p.id === 'android-draw')).toBe(false)
   })
