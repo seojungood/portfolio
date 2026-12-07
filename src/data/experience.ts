@@ -20,9 +20,9 @@ export const timeline: TimelineItem[] = [
     id: 'observepoint-backend',
     kind: 'work',
     date: 'Dec 2026 – Present',
-    title: 'Software Engineer (Backend) — ObservePoint',
+    title: 'Software Engineer, Backend — ObservePoint',
     subtitle: 'Pleasant Grove, UT / Remote',
-    body: ['Help users govern their websites from behind the scenes.'],
+    body: ['Help users govern their websites from the back.'],
     links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
   },
   {
@@ -31,7 +31,7 @@ export const timeline: TimelineItem[] = [
     date: 'Jan 2025 – Nov 2026',
     title: 'Software Engineer, Special Projects — ObservePoint',
     subtitle: 'Pleasant Grove, UT / Remote',
-    body: ['Help users govern their websites from behind the scenes.'],
+    body: ['Help users govern their websites in a special way'],
     links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
   },
   {
@@ -238,5 +238,8 @@ export const courses: Course[] = [
   },
 ]
 
-/** Short sticky blurbs for the home ObservePoint note. */
-export const observepointStickyLines = ['Backend · Pleasant Grove / remote.']
+/** Short sticky blurbs for the home ObservePoint note (same bullets as the About timeline). */
+export const observepointStickyLines = [
+  'Help users govern their websites in a special way',
+  'Help users govern their websites from the back.',
+]

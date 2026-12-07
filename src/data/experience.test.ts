@@ -2,15 +2,27 @@ import { describe, expect, it } from 'vitest'
 import { observepointStickyLines, timeline } from './experience'
 
 describe('ObservePoint copy', () => {
-  it('keeps only short summary lines for ObservePoint roles', () => {
-    const op = timeline.filter((item) => item.id.startsWith('observepoint'))
-    expect(op).toHaveLength(2)
-    for (const item of op) {
-      expect(item.body).toEqual([
-        'Help users govern their websites from behind the scenes.',
-      ])
-    }
-    expect(observepointStickyLines).toEqual(['Backend · Pleasant Grove / remote.'])
+  it('keeps Exact ObservePoint titles, location, and role bullets', () => {
+    const special = timeline.find((item) => item.id === 'observepoint')
+    const backend = timeline.find((item) => item.id === 'observepoint-backend')
+
+    expect(special).toMatchObject({
+      date: 'Jan 2025 – Nov 2026',
+      title: 'Software Engineer, Special Projects — ObservePoint',
+      subtitle: 'Pleasant Grove, UT / Remote',
+      body: ['Help users govern their websites in a special way'],
+    })
+    expect(backend).toMatchObject({
+      date: 'Dec 2026 – Present',
+      title: 'Software Engineer, Backend — ObservePoint',
+      subtitle: 'Pleasant Grove, UT / Remote',
+      body: ['Help users govern their websites from the back.'],
+    })
+
+    expect(observepointStickyLines).toEqual([
+      'Help users govern their websites in a special way',
+      'Help users govern their websites from the back.',
+    ])
   })
 
   it('does not ship the removed résumé-paraphrase bullets', () => {
@@ -23,6 +35,7 @@ describe('ObservePoint copy', () => {
       'rule-builder',
       'SES diagnostics',
       'Keys, audits',
+      'from behind the scenes',
     ]) {
       expect(blob.includes(banned)).toBe(false)
     }

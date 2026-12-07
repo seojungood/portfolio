@@ -75,7 +75,6 @@ export function HomePage() {
         </StickyNote>
 
         <StickyNote title="ObservePoint" tone="yellow" tilt={2} size="md">
-          <p>Help users govern their websites from behind the scenes.</p>
           {observepointStickyLines.map((line) => (
             <p key={line}>{line}</p>
           ))}
