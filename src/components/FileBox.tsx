@@ -166,7 +166,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     raiseFolder(id)
   }
 
-  function onFolderTransitionEnd(id: string, event: TransitionEvent<HTMLDivElement>) {
+  function onSheetTransitionEnd(id: string, event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
     if (event.propertyName !== 'transform') return
     if (intentRef.current === id && revealedId !== id) {
@@ -240,20 +240,24 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                     className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''} playable`}
                     role="listitem"
                     style={style}
-                    onMouseEnter={() => raiseFolder(item.id)}
-                    onMouseLeave={() => scheduleLeave(item.id)}
-                    onTransitionEnd={(e) => onFolderTransitionEnd(item.id, e)}
                   >
+                    {/* Stable tab hit target — stays put while the sheet lifts. */}
                     <button
                       type="button"
                       className="file-folder-tab"
                       onClick={openFashion}
+                      onPointerEnter={() => raiseFolder(item.id)}
+                      onPointerLeave={() => scheduleLeave(item.id)}
                       onFocus={() => raiseFolder(item.id)}
                       onBlur={() => scheduleLeave(item.id)}
                     >
                       <span className="file-folder-tab-window">{item.tabLabel}</span>
                     </button>
-                    <div className="file-folder-sheet" aria-hidden={!revealed}>
+                    <div
+                      className="file-folder-sheet"
+                      aria-hidden={!revealed}
+                      onTransitionEnd={(e) => onSheetTransitionEnd(item.id, e)}
+                    >
                       <strong>Old Portfolio Mini Game</strong>
                       <span className="file-folder-meta">Fashion show dress-up</span>
                       <div className="file-folder-panel" hidden={!revealed}>
@@ -274,9 +278,6 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                   className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''}${expanded ? ' is-open' : ''}`}
                   role="listitem"
                   style={style}
-                  onMouseEnter={() => raiseFolder(p.id)}
-                  onMouseLeave={() => scheduleLeave(p.id)}
-                  onTransitionEnd={(e) => onFolderTransitionEnd(p.id, e)}
                 >
                   <button
                     type="button"
@@ -284,12 +285,18 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                     aria-expanded={expanded}
                     aria-controls={panelId}
                     onClick={() => toggleProject(p.id)}
+                    onPointerEnter={() => raiseFolder(p.id)}
+                    onPointerLeave={() => scheduleLeave(p.id)}
                     onFocus={() => raiseFolder(p.id)}
                     onBlur={() => scheduleLeave(p.id)}
                   >
                     <span className="file-folder-tab-window">{item.tabLabel}</span>
                   </button>
-                  <div className="file-folder-sheet" aria-hidden={!revealed}>
+                  <div
+                    className="file-folder-sheet"
+                    aria-hidden={!revealed}
+                    onTransitionEnd={(e) => onSheetTransitionEnd(p.id, e)}
+                  >
                     <img
                       className="file-folder-thumb"
                       src={p.image}
