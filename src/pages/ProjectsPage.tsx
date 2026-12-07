@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext, useSearchParams } from 'react-router-dom'
 import { FashionShow } from '../components/FashionShow'
+import { FileBox } from '../components/FileBox'
 import { Seo } from '../components/Seo'
-import { Shoebox } from '../components/Shoebox'
 import { StickyNote } from '../components/StickyNote'
 import { featuredProjects, oldSchoolProjects } from '../data/projects'
 import { playPeel } from '../hooks/useMute'
@@ -22,7 +22,7 @@ export function ProjectsPage() {
     <main id="main" className="desk-page">
       <Seo
         title="Past Projects — Seojun Chung"
-        description="Featured projects and an Old School Projects shoebox from Seojun Chung’s portfolio."
+        description="Featured projects and Old School Projects from Seojun Chung’s portfolio."
         path="/projects"
       />
       <div className="desk-surface" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function ProjectsPage() {
         ))}
       </div>
 
-      <Shoebox
+      <FileBox
         projects={oldSchoolProjects}
         muted={muted}
         openFashion={() => {
@@ -70,26 +70,11 @@ export function ProjectsPage() {
       />
 
       <div id="fashion-show" className="fashion-anchor">
-        {showFashion ? (
-          <FashionShow muted={muted} />
-        ) : (
-          <p>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => {
-                setShowFashion(true)
-                playPeel(muted)
-              }}
-            >
-              Open fashion show game
-            </button>
-          </p>
-        )}
+        {showFashion ? <FashionShow muted={muted} /> : null}
       </div>
 
       <section className="archive-list" aria-label="Old School project details">
-        <h2 className="page-title">Shoebox details</h2>
+        <h2 className="page-title">Old School details</h2>
         {oldSchoolProjects.map((p) => (
           <article key={p.id} id={p.id} className="archive-item">
             <h3>{p.name}</h3>

@@ -5,7 +5,7 @@ React + Vite sticky-note desk portfolio. Flagship project: [AegisGate](https://g
 ## Routes
 
 - `/` — desk home (identity, ObservePoint, AegisGate current personal project, contact)
-- `/projects` — featured past projects + Old School shoebox (+ fashion show game)
+- `/projects` — featured past projects + Old School file box (+ Old Portfolio Mini Game)
 - `/about` — timeline, skills, coursework
 
 ## Develop
