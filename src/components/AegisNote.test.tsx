@@ -7,7 +7,7 @@ describe('AegisNote', () => {
     cleanup()
   })
 
-  it('shows side-by-side Before/After stills and no .cast downloads when flipped', () => {
+  it('shows side-by-side Before/After recordings with reduced-motion stills and no .cast downloads', () => {
     render(<AegisNote muted />)
 
     fireEvent.click(screen.getByRole('button', { name: 'Flip note' }))
@@ -19,14 +19,18 @@ describe('AegisNote', () => {
     expect(panels).toHaveLength(2)
     expect(within(panels[0]).getByText('Before')).toBeInTheDocument()
     expect(within(panels[1]).getByText('After')).toBeInTheDocument()
-    expect(within(panels[0]).getByRole('img')).toHaveAttribute(
-      'src',
-      '/aegis/rls-demo-before.webp',
-    )
-    expect(within(panels[1]).getByRole('img')).toHaveAttribute(
-      'src',
-      '/aegis/rls-demo-after.webp',
-    )
+
+    const beforeImg = within(panels[0]).getByRole('img')
+    const afterImg = within(panels[1]).getByRole('img')
+    expect(beforeImg).toHaveAttribute('src', '/aegis/rls-demo-before-still.webp')
+    expect(afterImg).toHaveAttribute('src', '/aegis/rls-demo-after-still.webp')
+
+    const beforeSource = panels[0].querySelector('source')
+    const afterSource = panels[1].querySelector('source')
+    expect(beforeSource).toHaveAttribute('srcset', '/aegis/rls-demo-before.webp')
+    expect(afterSource).toHaveAttribute('srcset', '/aegis/rls-demo-after.webp')
+    expect(beforeSource).toHaveAttribute('media', '(prefers-reduced-motion: no-preference)')
+    expect(afterSource).toHaveAttribute('media', '(prefers-reduced-motion: no-preference)')
 
     expect(screen.queryByRole('link', { name: /Before \.cast/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /After \.cast/i })).not.toBeInTheDocument()

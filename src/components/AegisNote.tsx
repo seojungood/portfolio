@@ -56,23 +56,37 @@ k6: stampede · runaway_client · mixed_traffic`}</pre>
           <div className="aegis-compare" role="group" aria-label="RLS check before and after">
             <figure className="aegis-compare-panel">
               <figcaption>Before</figcaption>
-              <img
-                src="/aegis/rls-demo-before.webp"
-                alt="Terminal still: aegis check-rls finding leaky RLS policies"
-                width={1320}
-                height={264}
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  srcSet="/aegis/rls-demo-before.webp"
+                  type="image/webp"
+                  media="(prefers-reduced-motion: no-preference)"
+                />
+                <img
+                  src="/aegis/rls-demo-before-still.webp"
+                  alt="Terminal recording: aegis check-rls finding leaky RLS policies"
+                  width={1007}
+                  height={716}
+                  loading="lazy"
+                />
+              </picture>
             </figure>
             <figure className="aegis-compare-panel">
               <figcaption>After</figcaption>
-              <img
-                src="/aegis/rls-demo-after.webp"
-                alt="Terminal still: aegis check-rls after remediation"
-                width={1320}
-                height={264}
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  srcSet="/aegis/rls-demo-after.webp"
+                  type="image/webp"
+                  media="(prefers-reduced-motion: no-preference)"
+                />
+                <img
+                  src="/aegis/rls-demo-after-still.webp"
+                  alt="Terminal recording: aegis check-rls after remediation"
+                  width={1007}
+                  height={716}
+                  loading="lazy"
+                />
+              </picture>
             </figure>
           </div>
           <div className="chip-row">

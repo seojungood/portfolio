@@ -578,6 +578,11 @@ html[data-theme="dark"] .sticky-note.tone-yellow {
   opacity: 0.9;
 }
 
+.aegis-compare-panel picture {
+  display: block;
+  width: 100%;
+}
+
 .aegis-compare-panel img {
   width: 100%;
   height: auto;
