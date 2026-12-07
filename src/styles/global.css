@@ -20,7 +20,6 @@
   --topbar: rgba(247, 241, 228, 0.88);
   --tape: rgba(255, 252, 235, 0.55);
   --lamp: transparent;
-  --grain: url("/textures/noise.webp");
   --font-hand: "Caveat", "Segoe Print", cursive;
   --font-ui: "Source Sans 3", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -87,26 +86,16 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  opacity: 0.14;
-  background-image:
-    var(--grain),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.018) 0 1px,
-      transparent 1px 9px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.025) 0 2px,
-      transparent 2px 14px
-    );
-  background-size: 160px 160px, auto, auto;
-  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 72%, rgba(0, 0, 0, 0.12), transparent 70%),
+    linear-gradient(180deg, transparent 32%, rgba(255, 255, 255, 0.04) 48%, transparent 68%);
+  opacity: 1;
 }
 
 html[data-theme="dark"] .desk-surface {
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(ellipse 70% 50% at 78% 12%, rgba(255, 196, 110, 0.08), transparent 55%),
+    radial-gradient(ellipse 85% 60% at 50% 78%, rgba(0, 0, 0, 0.35), transparent 72%);
 }
 
 .lamp-glow {
@@ -337,21 +326,18 @@ html[data-theme="dark"] .page-title {
   isolation: isolate;
   overflow: hidden;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.35), transparent 46%),
     var(--note-y);
-  background-size: auto, 180px 180px, auto;
-  background-blend-mode: soft-light, soft-light, normal;
   color: #1a1510;
   padding: 1.2rem 1.05rem 1.45rem;
   border-radius: 1px 1px 2px 2px;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.35) inset,
-    0 10px 18px -8px var(--shadow),
-    2px 4px 0 var(--shadow-soft);
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 12px 24px -10px var(--shadow),
+    0 4px 10px -4px var(--shadow-soft),
+    1px 2px 0 var(--shadow-soft);
   transform: rotate(var(--tilt, -2deg));
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  filter: saturate(0.95) contrast(1.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sticky-note.size-sm {
@@ -365,52 +351,48 @@ html[data-theme="dark"] .page-title {
 html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   color: #1a1510;
   box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
     0 0 0 1px rgba(255, 200, 120, 0.08),
-    0 14px 28px -10px rgba(0, 0, 0, 0.7),
-    0 0 40px -18px rgba(255, 180, 80, 0.35);
+    0 16px 30px -12px rgba(0, 0, 0, 0.72),
+    0 0 36px -18px rgba(255, 180, 80, 0.3);
 }
 
 .sticky-note:hover,
 .sticky-note:focus-within {
   transform: rotate(calc(var(--tilt, -2deg) * 0.25)) translateY(-3px);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.4) inset,
-    0 16px 28px -10px var(--shadow),
-    3px 6px 0 var(--shadow-soft);
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 18px 32px -12px var(--shadow),
+    0 6px 14px -6px var(--shadow-soft),
+    2px 4px 0 var(--shadow-soft);
   z-index: 2;
 }
 
 .sticky-note.tone-pink {
   background-image:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.32), transparent 46%),
     linear-gradient(180deg, #f8c8d4, var(--note-p));
 }
 .sticky-note.tone-blue {
   background-image:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.32), transparent 46%),
     linear-gradient(180deg, #c2e3f7, var(--note-b));
 }
 .sticky-note.tone-green {
   background-image:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.32), transparent 46%),
     linear-gradient(180deg, #d4efbc, var(--note-g));
 }
 .sticky-note.tone-amber {
   background-image:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.32), transparent 46%),
     linear-gradient(180deg, #f6e2b4, var(--note-a));
 }
 .sticky-note.tone-ink {
   background-image:
-    linear-gradient(160deg, rgba(255, 210, 140, 0.12), transparent 45%),
-    var(--grain),
+    linear-gradient(160deg, rgba(255, 210, 140, 0.14), transparent 48%),
     linear-gradient(180deg, #2c3b4d, var(--note-ink));
   color: var(--note-ink-text);
-  background-blend-mode: screen, soft-light, normal;
 }
 
 .sticky-note.tone-ink .chip {
