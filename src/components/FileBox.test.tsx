@@ -139,6 +139,57 @@ describe('FileBox', () => {
     expect(simon).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('lifts only from the tab hit area, not the folder body', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const tab = screen.getByRole('button', { name: 'simon game' })
+    const folder = tab.closest('.file-folder')!
+    const sheet = folder.querySelector('.file-folder-sheet')!
+
+    fireEvent.pointerEnter(sheet)
+    expect(folder).not.toHaveClass('is-lifted')
+
+    fireEvent.pointerEnter(tab)
+    expect(folder).toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
+
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+    expect(folder).toHaveClass('is-revealed')
+
+    fireEvent.pointerLeave(tab)
+    act(() => {
+      vi.advanceTimersByTime(90 + 280)
+    })
+    expect(folder).not.toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
+    expect(tab).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('keeps an opened folder raised after leaving the tab', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const tab = screen.getByRole('button', { name: 'simon game' })
+    const folder = tab.closest('.file-folder')!
+
+    fireEvent.click(tab)
+    act(() => {
+      vi.advanceTimersByTime(420)
+    })
+    expect(folder).toHaveClass('is-lifted')
+    expect(folder).toHaveClass('is-open')
+
+    fireEvent.pointerLeave(tab)
+    act(() => {
+      vi.advanceTimersByTime(90 + 280)
+    })
+    expect(folder).toHaveClass('is-lifted')
+    expect(folder).toHaveClass('is-open')
+  })
+
   it('does not render a separate Old School details archive list', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     expect(screen.queryByText('Old School details')).not.toBeInTheDocument()
