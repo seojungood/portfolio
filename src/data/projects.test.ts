@@ -12,6 +12,12 @@ describe('project inventory', () => {
     expect(oldSchoolProjects.every((p) => !p.featured)).toBe(true)
   })
 
+  it('gives every Old School project a legacy image path', () => {
+    expect(oldSchoolProjects.every((p) => p.image.startsWith('/projects/'))).toBe(
+      true,
+    )
+  })
+
   it('includes the approved featured names', () => {
     const names = featuredProjects.map((p) => p.name)
     expect(names).toEqual(
