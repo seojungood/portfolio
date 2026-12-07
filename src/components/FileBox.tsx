@@ -24,8 +24,8 @@ type Props = {
 const FOLDER_COLORS = ['#f0e2c4', '#3f6b4a', '#c45a45']
 
 type StackItem =
-  | { kind: 'fashion'; id: 'fashion'; tabLabel: string }
-  | { kind: 'project'; id: string; project: Project; tabLabel: string }
+  | { kind: 'fashion'; id: 'fashion'; tabLabel: string; tone: number }
+  | { kind: 'project'; id: string; project: Project; tabLabel: string; tone: number }
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -39,13 +39,19 @@ export function FileBox({ projects, muted, openFashion }: Props) {
   const triggerRef = useRef<HTMLElement | null>(null)
 
   const items: StackItem[] = [
-    ...projects.map((project) => ({
+    ...projects.map((project, i) => ({
       kind: 'project' as const,
       id: project.id,
       project,
       tabLabel: project.tabLabel ?? project.name,
+      tone: i % 3,
     })),
-    { kind: 'fashion', id: 'fashion', tabLabel: MINI_GAME_TAB_LABEL },
+    {
+      kind: 'fashion',
+      id: 'fashion',
+      tabLabel: MINI_GAME_TAB_LABEL,
+      tone: projects.length % 3,
+    },
   ]
 
   const openItem = items.find((item) => item.id === openId) ?? null
@@ -124,6 +130,8 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     openFashion()
   }
 
+  const dialogTitle = openItem?.tabLabel ?? ''
+
   return (
     <details
       className="file-box"
@@ -166,10 +174,9 @@ export function FileBox({ projects, muted, openFashion }: Props) {
             }
           >
             {items.map((item, i) => {
-              const tone = i % 3
               const expanded = openId === item.id
               const style = {
-                '--folder': FOLDER_COLORS[tone],
+                '--folder': FOLDER_COLORS[item.tone],
                 '--stack-i': i,
                 '--tab-slot': i,
               } as CSSProperties
@@ -177,7 +184,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
               return (
                 <div
                   key={item.id}
-                  className={`file-folder tone-${tone}${item.kind === 'fashion' ? ' playable' : ''}`}
+                  className={`file-folder tone-${item.tone}${item.kind === 'fashion' ? ' playable' : ''}`}
                   role="listitem"
                   style={style}
                 >
@@ -191,18 +198,8 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                   >
                     <span className="file-folder-tab-window">{item.tabLabel}</span>
                   </button>
-                  <div className="file-folder-sheet" aria-hidden="true">
-                    {item.kind === 'project' ? (
-                      <img
-                        className="file-folder-thumb"
-                        src={item.project.image}
-                        alt=""
-                        width={160}
-                        height={100}
-                        loading="lazy"
-                      />
-                    ) : null}
-                  </div>
+                  {/* Closed folders stay blank — images only in the modal. */}
+                  <div className="file-folder-sheet" aria-hidden="true" />
                 </div>
               )
             })}
@@ -230,63 +227,65 @@ export function FileBox({ projects, muted, openFashion }: Props) {
           <div
             ref={dialogRef}
             id={dialogId}
-            className="file-dialog"
+            className={`file-dialog tone-${openItem.tone}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
+            style={{ '--folder': FOLDER_COLORS[openItem.tone] } as CSSProperties}
           >
-            <div className="file-dialog-header">
+            <div className="file-dialog-tab">
               <h2 id={titleId} className="file-dialog-title">
-                {openItem.kind === 'fashion'
-                  ? 'Old Portfolio Mini Game'
-                  : openItem.project.name}
+                {dialogTitle}
               </h2>
               <button
                 ref={closeBtnRef}
                 type="button"
                 className="file-dialog-close"
+                aria-label="Close"
                 onClick={closeDialog}
               >
-                Close
+                <span aria-hidden="true">×</span>
               </button>
             </div>
 
-            {openItem.kind === 'fashion' ? (
-              <div className="file-dialog-body">
-                <p>Fashion show dress-up from the old portfolio.</p>
-                <button type="button" className="chip" onClick={launchFashion}>
-                  Play mini game
-                </button>
-              </div>
-            ) : (
-              <div className="file-dialog-body">
-                <img
-                  className="file-dialog-thumb"
-                  src={openItem.project.image}
-                  alt=""
-                  width={320}
-                  height={200}
-                  loading="lazy"
-                />
-                <p>{openItem.project.summary}</p>
-                <p className="file-folder-meta">
-                  <strong>Skills:</strong> {openItem.project.skills}
-                </p>
-                <div className="chip-row">
-                  {openItem.project.links.map((l) => (
-                    <a
-                      key={l.href + l.label}
-                      className="chip"
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {l.label}
-                    </a>
-                  ))}
+            <div className="file-dialog-sheet">
+              {openItem.kind === 'fashion' ? (
+                <div className="file-dialog-body">
+                  <p>Fashion show dress-up from the old portfolio.</p>
+                  <button type="button" className="chip" onClick={launchFashion}>
+                    Play mini game
+                  </button>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="file-dialog-body">
+                  <img
+                    className="file-dialog-thumb"
+                    src={openItem.project.image}
+                    alt=""
+                    width={640}
+                    height={400}
+                    loading="lazy"
+                  />
+                  <p>{openItem.project.summary}</p>
+                  <p className="file-folder-meta">
+                    <strong>Skills:</strong> {openItem.project.skills}
+                  </p>
+                  <div className="chip-row">
+                    {openItem.project.links.map((l) => (
+                      <a
+                        key={l.href + l.label}
+                        className="chip"
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       ) : null}
