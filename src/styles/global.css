@@ -8,7 +8,8 @@
   --mute: #5a4a3a;
   --paper: #f7f1e4;
   --focus: #0b5fff;
-  --note-y: #f5e27a;
+  /* ObservePoint brand yellow — kept high-chroma for the home OP note. */
+  --note-y: #f4d648;
   --note-p: #f2b8c8;
   --note-b: #a8d4ef;
   --note-g: #bfe3a8;
@@ -35,7 +36,7 @@ html[data-theme="dark"] {
   --mute: #c9b59a;
   --paper: #2a211a;
   --focus: #ffc978;
-  --note-y: #e2c45a;
+  --note-y: #e6c43a;
   --note-p: #d49aa8;
   --note-b: #7eafc8;
   --note-g: #8fbf78;
@@ -222,6 +223,9 @@ html[data-theme="dark"] .transition-note {
 
 .chip-btn,
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font: 600 0.82rem/1 var(--font-ui);
   border: 1.5px solid var(--ink);
   background: rgba(255, 255, 255, 0.55);
@@ -230,6 +234,11 @@ html[data-theme="dark"] .transition-note {
   border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
+}
+
+.chip-icon {
+  flex: 0 0 auto;
+  display: block;
 }
 
 html[data-theme="dark"] .chip-btn,
@@ -379,6 +388,13 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
     0 0 36px -18px rgba(255, 180, 80, 0.3);
 }
 
+html[data-theme="dark"] .sticky-note.tone-yellow {
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.28), transparent 46%),
+    linear-gradient(180deg, #f0d24a, var(--note-y));
+  color: #1a1510;
+}
+
 .sticky-note:hover,
 .sticky-note:focus-within {
   transform: rotate(calc(var(--tilt, -2deg) * 0.25)) translateY(-3px);
@@ -388,6 +404,13 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
     0 6px 14px -6px var(--shadow-soft),
     2px 4px 0 var(--shadow-soft);
   z-index: 2;
+}
+
+.sticky-note.tone-yellow {
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.38), transparent 46%),
+    linear-gradient(180deg, #ffe566, var(--note-y));
+  color: #1a1510;
 }
 
 .sticky-note.tone-pink {
