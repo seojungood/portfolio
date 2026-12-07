@@ -779,15 +779,26 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   position: relative;
   display: flex;
   flex-direction: column;
-  text-decoration: none;
   color: #1c1915;
-  background: transparent;
-  border: 0;
+  min-width: 0;
+}
+
+.file-folder.is-open {
+  grid-column: span 2;
+}
+
+.file-folder-toggle {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
   padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  min-width: 0;
 }
 
 .file-folder-tab {
@@ -855,21 +866,53 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   color: rgba(247, 243, 234, 0.82);
 }
 
-.file-folder:hover .file-folder-body,
-.file-folder:focus-visible .file-folder-body {
+.file-folder-toggle:hover .file-folder-body,
+.file-folder-toggle:focus-visible .file-folder-body {
   transform: translateY(-4px);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.4) inset,
     0 14px 20px -10px rgba(0, 0, 0, 0.5);
 }
 
-.file-folder:focus-visible {
+.file-folder-toggle:focus-visible {
   outline: none;
 }
 
-.file-folder:focus-visible .file-folder-tab {
+.file-folder-toggle:focus-visible .file-folder-tab {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.file-folder-panel {
+  margin-top: 0.45rem;
+  padding: 0.7rem 0.75rem 0.8rem;
+  border-radius: 4px;
+  background: rgba(255, 252, 245, 0.94);
+  color: #1c1915;
+  border: 1px solid rgba(40, 40, 40, 0.14);
+  box-shadow: 0 8px 16px -12px rgba(0, 0, 0, 0.4);
+}
+
+.file-folder-panel[hidden] {
+  display: none;
+}
+
+.file-folder-panel p {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.file-folder-panel .file-folder-meta {
+  color: #5c5348;
+}
+
+.file-folder-panel .chip-row {
+  margin-top: 0.55rem;
+}
+
+.file-folder-panel .chip {
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .file-folder-thumb {
@@ -930,6 +973,10 @@ html[data-theme="dark"] .file-crate {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: min(60vh, 460px);
     margin-right: 0;
+  }
+
+  .file-folder.is-open {
+    grid-column: 1 / -1;
   }
 
   .file-crate-face {
@@ -1037,25 +1084,6 @@ html[data-theme="dark"] .file-crate {
   height: auto;
 }
 
-.archive-list {
-  margin-top: 2rem;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.archive-item {
-  background: var(--paper);
-  padding: 0.9rem 1rem;
-  border-radius: 6px;
-  box-shadow: 2px 3px 0 var(--shadow);
-}
-
-.archive-item h3 {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-}
-
 .timeline {
   list-style: none;
   margin: 0;
@@ -1102,7 +1130,6 @@ html[data-theme="dark"] .timeline-date {
 
 html[data-theme="dark"] .timeline-card,
 html[data-theme="dark"] .course,
-html[data-theme="dark"] .archive-item,
 html[data-theme="dark"] .fashion {
   box-shadow:
     0 0 0 1px rgba(255, 200, 120, 0.06),

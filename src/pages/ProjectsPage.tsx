@@ -72,30 +72,6 @@ export function ProjectsPage() {
       <div id="fashion-show" className="fashion-anchor">
         {showFashion ? <FashionShow muted={muted} /> : null}
       </div>
-
-      <section className="archive-list" aria-label="Old School project details">
-        <h2 className="page-title">Old School details</h2>
-        {oldSchoolProjects.map((p) => (
-          <article key={p.id} id={p.id} className="archive-item">
-            <h3>{p.name}</h3>
-            <p>{p.summary}</p>
-            <p className="skills-line">{p.skills}</p>
-            <div className="chip-row">
-              {p.links.map((l) => (
-                <a
-                  key={l.href + l.label}
-                  className="chip"
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </section>
     </main>
   )
 }

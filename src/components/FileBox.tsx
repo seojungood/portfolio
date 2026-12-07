@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import type { Project } from '../data/projects'
 import { playPeel } from '../hooks/useMute'
 
@@ -12,15 +12,17 @@ type Props = {
 const FOLDER_COLORS = ['#f0e2c4', '#3f6b4a', '#c45a45']
 const TAB_SLOTS = ['start', 'center', 'end'] as const
 
-type Entry =
-  | { kind: 'fashion' }
-  | { kind: 'project'; project: Project; index: number }
-
 export function FileBox({ projects, muted, openFashion }: Props) {
-  const entries: Entry[] = [
-    { kind: 'fashion' },
-    ...projects.map((project, index) => ({ kind: 'project' as const, project, index })),
-  ]
+  const baseId = useId()
+  const [openId, setOpenId] = useState<string | null>(null)
+
+  function toggleProject(id: string) {
+    setOpenId((current) => {
+      const next = current === id ? null : id
+      if (next) playPeel(muted)
+      return next
+    })
+  }
 
   return (
     <details
@@ -36,7 +38,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
         </span>
       </summary>
 
-      <div className="file-crate" aria-hidden="false">
+      <div className="file-crate">
         <div className="file-crate-side" aria-hidden="true">
           <span className="file-crate-rivet" />
           <span className="file-crate-rivet" />
@@ -62,60 +64,85 @@ export function FileBox({ projects, muted, openFashion }: Props) {
           </div>
 
           <div className="file-crate-tray" role="list">
-            {entries.map((entry, i) => {
-              const folder = FOLDER_COLORS[i % FOLDER_COLORS.length]
-              const slot = TAB_SLOTS[i % TAB_SLOTS.length]
-              const style = {
-                '--folder': folder,
-                '--tab-slot': slot,
-              } as CSSProperties
+            <div
+              className={`file-folder tone-0 tab-${TAB_SLOTS[0]} playable`}
+              role="listitem"
+              style={{ '--folder': FOLDER_COLORS[0] } as CSSProperties}
+            >
+              <button
+                type="button"
+                className="file-folder-toggle"
+                onClick={openFashion}
+              >
+                <span className="file-folder-tab">
+                  <span className="file-folder-tab-window">Mini Game</span>
+                </span>
+                <span className="file-folder-body">
+                  <strong>Old Portfolio Mini Game</strong>
+                  <span className="file-folder-meta">Fashion show dress-up</span>
+                </span>
+              </button>
+            </div>
 
-              if (entry.kind === 'fashion') {
-                return (
+            {projects.map((p, i) => {
+              const tone = (i + 1) % 3
+              const slot = TAB_SLOTS[(i + 1) % TAB_SLOTS.length]
+              const expanded = openId === p.id
+              const panelId = `${baseId}-${p.id}`
+              return (
+                <div
+                  key={p.id}
+                  className={`file-folder tone-${tone} tab-${slot}${expanded ? ' is-open' : ''}`}
+                  role="listitem"
+                  style={{ '--folder': FOLDER_COLORS[tone] } as CSSProperties}
+                >
                   <button
-                    key="fashion"
                     type="button"
-                    className={`file-folder tone-${i % 3} tab-${slot} playable`}
-                    role="listitem"
-                    onClick={openFashion}
-                    style={style}
+                    className="file-folder-toggle"
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() => toggleProject(p.id)}
                   >
                     <span className="file-folder-tab">
-                      <span className="file-folder-tab-window">Mini Game</span>
+                      <span className="file-folder-tab-window">{shortTab(p.name)}</span>
                     </span>
                     <span className="file-folder-body">
-                      <strong>Old Portfolio Mini Game</strong>
-                      <span className="file-folder-meta">Fashion show dress-up</span>
+                      <img
+                        className="file-folder-thumb"
+                        src={p.image}
+                        alt=""
+                        width={160}
+                        height={100}
+                        loading="lazy"
+                      />
+                      <strong>{p.name}</strong>
+                      <span className="file-folder-meta">{p.skills}</span>
                     </span>
                   </button>
-                )
-              }
-
-              const p = entry.project
-              return (
-                <a
-                  key={p.id}
-                  className={`file-folder tone-${i % 3} tab-${slot}`}
-                  role="listitem"
-                  href={`#${p.id}`}
-                  style={style}
-                >
-                  <span className="file-folder-tab">
-                    <span className="file-folder-tab-window">{shortTab(p.name)}</span>
-                  </span>
-                  <span className="file-folder-body">
-                    <img
-                      className="file-folder-thumb"
-                      src={p.image}
-                      alt=""
-                      width={160}
-                      height={100}
-                      loading="lazy"
-                    />
-                    <strong>{p.name}</strong>
-                    <span className="file-folder-meta">{p.skills}</span>
-                  </span>
-                </a>
+                  <div
+                    id={panelId}
+                    className="file-folder-panel"
+                    hidden={!expanded}
+                  >
+                    <p>{p.summary}</p>
+                    <p className="file-folder-meta">
+                      <strong>Skills:</strong> {p.skills}
+                    </p>
+                    <div className="chip-row">
+                      {p.links.map((l) => (
+                        <a
+                          key={l.href + l.label}
+                          className="chip"
+                          href={l.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {l.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               )
             })}
           </div>
