@@ -30,6 +30,8 @@ type StackItem =
   | { kind: 'fashion'; id: 'fashion'; tabLabel: string }
   | { kind: 'project'; id: string; project: Project; tabLabel: string }
 
+type HoverBits = { zone: boolean; lifted: boolean }
+
 function prefersReducedMotion() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false
@@ -43,6 +45,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
   const [liftedId, setLiftedId] = useState<string | null>(null)
   const [revealedId, setRevealedId] = useState<string | null>(null)
   const openIdRef = useRef<string | null>(null)
+  const hoverRef = useRef<Record<string, HoverBits>>({})
   const leaveTimer = useRef<number | null>(null)
   const liftTimer = useRef<number | null>(null)
   const lowerTimer = useRef<number | null>(null)
@@ -77,6 +80,14 @@ export function FileBox({ projects, muted, openFashion }: Props) {
 
   useEffect(() => () => clearTimers(), [])
 
+  function hoverBits(id: string): HoverBits {
+    return hoverRef.current[id] ?? { zone: false, lifted: false }
+  }
+
+  function setHover(id: string, patch: Partial<HoverBits>) {
+    hoverRef.current[id] = { ...hoverBits(id), ...patch }
+  }
+
   function finishLift(id: string) {
     if (intentRef.current !== id) return
     setRevealedId(id)
@@ -98,7 +109,6 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     }
 
     setLiftedId(id)
-    // Drop any prior folder's reveal immediately when switching tabs.
     setRevealedId((current) => (current === id ? current : null))
 
     if (prefersReducedMotion()) {
@@ -135,13 +145,39 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     lowerTimer.current = window.setTimeout(() => settleAfterLeave(id), REVEAL_MS)
   }
 
-  function scheduleLeave(id: string) {
+  function scheduleLeaveIfClear(id: string) {
     if (openIdRef.current === id) return
+    const bits = hoverBits(id)
+    if (bits.zone || bits.lifted) return
     if (leaveTimer.current != null) window.clearTimeout(leaveTimer.current)
     leaveTimer.current = window.setTimeout(() => {
       leaveTimer.current = null
+      if (hoverBits(id).zone || hoverBits(id).lifted) return
       lowerFolder(id)
     }, LEAVE_GRACE_MS)
+  }
+
+  function enterZone(id: string) {
+    setHover(id, { zone: true })
+    raiseFolder(id)
+  }
+
+  function leaveZone(id: string) {
+    setHover(id, { zone: false })
+    scheduleLeaveIfClear(id)
+  }
+
+  function enterLifted(id: string) {
+    setHover(id, { lifted: true })
+    if (leaveTimer.current != null) {
+      window.clearTimeout(leaveTimer.current)
+      leaveTimer.current = null
+    }
+  }
+
+  function leaveLifted(id: string) {
+    setHover(id, { lifted: false })
+    scheduleLeaveIfClear(id)
   }
 
   function toggleProject(id: string) {
@@ -166,7 +202,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     raiseFolder(id)
   }
 
-  function onSheetTransitionEnd(id: string, event: TransitionEvent<HTMLDivElement>) {
+  function onFolderTransitionEnd(id: string, event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
     if (event.propertyName !== 'transform') return
     if (intentRef.current === id && revealedId !== id) {
@@ -206,7 +242,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
           </div>
 
           <div
-            className={`file-stack${liftedId ? ' has-lift' : ''}${revealedId ? ' has-reveal' : ''}`}
+            className="file-stack"
             role="list"
             style={
               {
@@ -232,24 +268,19 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                     className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''} playable`}
                     role="listitem"
                     style={style}
+                    onTransitionEnd={(e) => onFolderTransitionEnd(item.id, e)}
                   >
-                    {/* Stable tab hit target — stays put while the sheet lifts. */}
-                    <button
-                      type="button"
+                    <div
                       className="file-folder-tab"
-                      onClick={openFashion}
-                      onPointerEnter={() => raiseFolder(item.id)}
-                      onPointerLeave={() => scheduleLeave(item.id)}
-                      onFocus={() => raiseFolder(item.id)}
-                      onBlur={() => scheduleLeave(item.id)}
+                      aria-hidden="true"
+                      onPointerEnter={() => {
+                        if (lifted) enterLifted(item.id)
+                      }}
+                      onPointerLeave={() => leaveLifted(item.id)}
                     >
                       <span className="file-folder-tab-window">{item.tabLabel}</span>
-                    </button>
-                    <div
-                      className="file-folder-sheet"
-                      aria-hidden={!revealed}
-                      onTransitionEnd={(e) => onSheetTransitionEnd(item.id, e)}
-                    >
+                    </div>
+                    <div className="file-folder-sheet" aria-hidden={!revealed}>
                       <strong>Old Portfolio Mini Game</strong>
                       <span className="file-folder-meta">Fashion show dress-up</span>
                       <div className="file-folder-panel" hidden={!revealed}>
@@ -263,32 +294,25 @@ export function FileBox({ projects, muted, openFashion }: Props) {
               const p = item.project
               const expanded = openId === p.id
               const panelId = `${baseId}-${p.id}`
-              const showPanel = revealed
               return (
                 <div
                   key={p.id}
                   className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''}${expanded ? ' is-open' : ''}`}
                   role="listitem"
                   style={style}
+                  onTransitionEnd={(e) => onFolderTransitionEnd(p.id, e)}
                 >
-                  <button
-                    type="button"
+                  <div
                     className="file-folder-tab"
-                    aria-expanded={expanded}
-                    aria-controls={panelId}
-                    onClick={() => toggleProject(p.id)}
-                    onPointerEnter={() => raiseFolder(p.id)}
-                    onPointerLeave={() => scheduleLeave(p.id)}
-                    onFocus={() => raiseFolder(p.id)}
-                    onBlur={() => scheduleLeave(p.id)}
+                    aria-hidden="true"
+                    onPointerEnter={() => {
+                      if (lifted) enterLifted(p.id)
+                    }}
+                    onPointerLeave={() => leaveLifted(p.id)}
                   >
                     <span className="file-folder-tab-window">{item.tabLabel}</span>
-                  </button>
-                  <div
-                    className="file-folder-sheet"
-                    aria-hidden={!revealed}
-                    onTransitionEnd={(e) => onSheetTransitionEnd(p.id, e)}
-                  >
+                  </div>
+                  <div className="file-folder-sheet" aria-hidden={!revealed}>
                     <img
                       className="file-folder-thumb"
                       src={p.image}
@@ -302,7 +326,7 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                     <div
                       id={panelId}
                       className="file-folder-panel"
-                      hidden={!showPanel}
+                      hidden={!revealed}
                     >
                       <p>{p.summary}</p>
                       <p className="file-folder-meta">
@@ -326,6 +350,38 @@ export function FileBox({ projects, muted, openFashion }: Props) {
                 </div>
               )
             })}
+
+            {/* Fixed invisible hit zones at resting tab slots (do not move with lift). */}
+            {items.map((item, i) => {
+              const expanded = item.kind === 'project' && openId === item.id
+              const panelId =
+                item.kind === 'project' ? `${baseId}-${item.id}` : undefined
+              return (
+                <button
+                  key={`hit-${item.id}`}
+                  type="button"
+                  className="file-folder-hit"
+                  style={
+                    {
+                      '--stack-i': i,
+                      '--tab-slot': i,
+                    } as CSSProperties
+                  }
+                  aria-label={item.tabLabel}
+                  aria-expanded={item.kind === 'project' ? expanded : undefined}
+                  aria-controls={panelId}
+                  onClick={() => {
+                    if (item.kind === 'fashion') openFashion()
+                    else toggleProject(item.id)
+                  }}
+                  onPointerEnter={() => enterZone(item.id)}
+                  onPointerLeave={() => leaveZone(item.id)}
+                  onFocus={() => enterZone(item.id)}
+                  onBlur={() => leaveZone(item.id)}
+                />
+              )
+            })}
+
             {/* Spare 12th column — no folder; reserved for a future tab. */}
             <div
               className="file-tab-spare"
