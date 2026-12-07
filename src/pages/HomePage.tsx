@@ -18,7 +18,6 @@ export function HomePage() {
       />
       <div className="desk-surface" aria-hidden="true" />
       <div className="lamp-glow" aria-hidden="true" />
-      <p className="desk-kicker">Peel &amp; unfold desk</p>
       <h1 className="page-title">Seojun Chung</h1>
       <div className="desk-grid home-grid">
         <StickyNote title="Seojun Chung" tone="yellow" tilt={-3} size="md">
@@ -26,7 +25,7 @@ export function HomePage() {
         </StickyNote>
 
         <StickyNote title="ObservePoint" tone="pink" tilt={2} size="lg">
-          <p>Special Projects for now · Pleasant Grove / remote.</p>
+          <p>Help users govern their websites from behind the scenes.</p>
           {observepointStickyLines.map((line) => (
             <p key={line}>{line}</p>
           ))}

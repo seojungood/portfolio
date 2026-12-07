@@ -1,13 +1,7 @@
 import { useState } from 'react'
 import { Seo } from '../components/Seo'
 import { StickyNote } from '../components/StickyNote'
-import {
-  contentGaps,
-  courses,
-  resumeVsRepoNotes,
-  skills,
-  timeline,
-} from '../data/experience'
+import { courses, skills, timeline } from '../data/experience'
 
 export function AboutPage() {
   const [openCourse, setOpenCourse] = useState<number | null>(null)
@@ -101,28 +95,6 @@ export function AboutPage() {
           )
         })}
       </div>
-
-      <section className="gaps" aria-labelledby="gaps-title">
-        <h2 id="gaps-title" className="page-title">
-          Content gaps for Seojun
-        </h2>
-        <ul>
-          {contentGaps.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="gaps contradictions" aria-labelledby="vs-title">
-        <h2 id="vs-title" className="page-title">
-          Résumé vs previous portfolio
-        </h2>
-        <ul>
-          {resumeVsRepoNotes.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
-      </section>
     </main>
   )
 }

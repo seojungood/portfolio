@@ -13,20 +13,26 @@ export type TimelineItem = {
 }
 
 /**
- * Content grounded in the uploaded résumé
- * (`uploads/Seojun-Chung-Software Engineer.pdf`, Dec 2026).
- * Wording is paraphrased for the desk UI — not copied from the résumé.
- * Items kept from the old site but missing on that résumé are flagged in
- * `resumeVsRepoNotes`.
+ * Content grounded in the uploaded résumé, paraphrased for the desk UI.
  */
 export const timeline: TimelineItem[] = [
   {
+    id: 'observepoint-backend',
+    kind: 'work',
+    date: 'Dec 2026 – Present',
+    title: 'Software Engineer (Backend) — ObservePoint',
+    subtitle: 'Pleasant Grove, UT / Remote',
+    body: ['Help users govern their websites from behind the scenes.'],
+    links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
+  },
+  {
     id: 'observepoint',
     kind: 'work',
-    date: 'Jan 2025 – Present',
+    date: 'Jan 2025 – Nov 2026',
     title: 'Software Engineer, Special Projects — ObservePoint',
     subtitle: 'Pleasant Grove, UT / Remote',
     body: [
+      'Help users govern their websites from behind the scenes.',
       'Customer API keys — create, rotate, expire, keep the old ones working while you switch.',
       'Audit/data path work in Java/Kotlin (Spring Boot). Crawls and cookie checks feel snappier.',
       'Accessibility pass with axe-core / WCAG 2.1 AA on customer-facing screens, plus a process the team can rerun.',
@@ -38,7 +44,6 @@ export const timeline: TimelineItem[] = [
       'Hackathon 2025 (Most Impactful & People’s Choice): Journey Builder that rebuilds flows from screen recordings.',
     ],
     links: [{ label: 'ObservePoint', href: 'https://www.observepoint.com/' }],
-    note: 'Heading to Backend in December 2026. Résumé still shows Special Projects (Jan 2025 – Present).',
   },
   {
     id: 'innosys',
@@ -244,25 +249,8 @@ export const courses: Course[] = [
   },
 ]
 
-export const contentGaps = [
-  'Backend title / start date after the December 2026 move (résumé still says Special Projects).',
-  'Whether Dean’s List should return (removed — not on the uploaded résumé).',
-  'Whether DPQUE, Goldman, Gemini, Game Day, and Orem High School stay on About (kept from the old site; not on the uploaded résumé).',
-  'Optional phone number on the public site (on résumé; not shown unless asked).',
-]
-
-export const resumeVsRepoNotes = [
-  'Title: résumé still says Special Projects (Jan 2025 – Present). Seojun asked to note a Backend move in December 2026 — both appear (résumé title + transition note).',
-  'ObservePoint location: résumé = Pleasant Grove, UT / Remote. Old About = Pleasant Grove only. Site follows the résumé.',
-  'Dasoni: résumé = Jun 2024 – Sep 2024, “Dasoni Co., Ltd.” Old About used longer month names and “Co, Ltd.” Site follows the résumé.',
-  'InnoSys title: résumé = Full Stack Intern. Old About = Full-Stack Intern. Site follows the résumé.',
-  'Education: résumé has no Dean’s List. Old About claimed it for all semesters — removed until confirmed.',
-  'DPQUE, Goldman virtual program, Gemini competition, Game Day certificate, and Orem High School are on the old portfolio but not the uploaded résumé — kept and flagged here.',
-  'Contact: résumé lists Bayonne, NJ and +1 541-704-8894. Location shown lightly on About; phone not published.',
-]
-
 /** Short sticky blurbs for the home ObservePoint note — not résumé copy. */
 export const observepointStickyLines = [
+  'Backend · Pleasant Grove / remote.',
   'Keys, audits, accessibility, and a few platform/security projects.',
-  'Moving to Backend in December 2026.',
 ]
