@@ -23,8 +23,11 @@ export function AboutPage() {
 
       <h2 className="page-title">Timeline</h2>
       <ol className="timeline">
-        {timeline.map((item) => (
-          <li key={item.id} className={`timeline-item kind-${item.kind}`}>
+        {timeline.map((item, index) => (
+          <li
+            key={item.id}
+            className={`timeline-item kind-${item.kind} ${index % 2 === 0 ? 'side-left' : 'side-right'}`}
+          >
             <p className="timeline-date">{item.date}</p>
             <div className="timeline-card">
               <h3>{item.title}</h3>
