@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { observepointStickyLines, timeline } from './experience'
+import { observepointStickyBody, timeline } from './experience'
 
 describe('ObservePoint copy', () => {
-  it('keeps Exact ObservePoint titles, location, and role bullets', () => {
+  it('keeps Exact ObservePoint titles, location, and role bullets on About', () => {
     const special = timeline.find((item) => item.id === 'observepoint')
     const backend = timeline.find((item) => item.id === 'observepoint-backend')
 
@@ -19,14 +19,11 @@ describe('ObservePoint copy', () => {
       body: ['Help users govern their websites from the back.'],
     })
 
-    expect(observepointStickyLines).toEqual([
-      'Help users govern their websites in a special way',
-      'Help users govern their websites from the back.',
-    ])
+    expect(observepointStickyBody).toBe('Help users govern their websites')
   })
 
   it('does not ship the removed résumé-paraphrase bullets', () => {
-    const blob = JSON.stringify({ timeline, observepointStickyLines })
+    const blob = JSON.stringify({ timeline, observepointStickyBody })
     for (const banned of [
       'Customer API keys',
       'Site Census',

@@ -238,8 +238,5 @@ export const courses: Course[] = [
   },
 ]
 
-/** Short sticky blurbs for the home ObservePoint note (same bullets as the About timeline). */
-export const observepointStickyLines = [
-  'Help users govern their websites in a special way',
-  'Help users govern their websites from the back.',
-]
+/** Home ObservePoint sticky body — single line; About timeline keeps its own role bullets. */
+export const observepointStickyBody = 'Help users govern their websites'

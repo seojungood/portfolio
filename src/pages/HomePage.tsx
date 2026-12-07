@@ -2,7 +2,7 @@ import { useOutletContext } from 'react-router-dom'
 import { AegisNote } from '../components/AegisNote'
 import { Seo } from '../components/Seo'
 import { StickyNote } from '../components/StickyNote'
-import { observepointStickyLines } from '../data/experience'
+import { observepointStickyBody } from '../data/experience'
 
 type Ctx = { muted: boolean }
 
@@ -75,15 +75,13 @@ export function HomePage() {
         </StickyNote>
 
         <StickyNote title="ObservePoint" tone="yellow" tilt={2} size="md">
-          {observepointStickyLines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+          <p>{observepointStickyBody}</p>
           <div className="chip-row">
             <a
               className="chip"
               href="https://www.observepoint.com/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Company site
             </a>

@@ -38,4 +38,26 @@ describe('HomePage intro sticky', () => {
     expect(introNote).toHaveClass('tone-green')
     expect(within(introNote as HTMLElement).queryByRole('paragraph')).not.toBeInTheDocument()
   })
+
+  it('keeps the ObservePoint sticky to title, one body line, and Company site link', () => {
+    renderHome()
+
+    const observeHeading = screen.getByRole('heading', { name: 'ObservePoint' })
+    const note = observeHeading.closest('.sticky-note') as HTMLElement
+    expect(note).toHaveClass('tone-yellow')
+
+    const paragraphs = within(note).getAllByRole('paragraph')
+    expect(paragraphs).toHaveLength(1)
+    expect(paragraphs[0]).toHaveTextContent('Help users govern their websites')
+
+    expect(within(note).queryByText(/Special Projects/i)).not.toBeInTheDocument()
+    expect(within(note).queryByText(/Backend/i)).not.toBeInTheDocument()
+    expect(within(note).queryByText(/Jan 2025|Dec 2026|Present/i)).not.toBeInTheDocument()
+
+    const company = within(note).getByRole('link', { name: 'Company site' })
+    expect(company).toHaveAttribute('href', 'https://www.observepoint.com/')
+    expect(company).toHaveAttribute('target', '_blank')
+    expect(company).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(company).toHaveClass('chip')
+  })
 })
