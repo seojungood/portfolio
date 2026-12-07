@@ -69,9 +69,9 @@ export function HomePage() {
       <div className="lamp-glow" aria-hidden="true" />
       <h1 className="page-title">Seojun Chung</h1>
       <div className="desk-grid home-grid">
-        {/* Intro note: no title — name lives only in the page heading. Soft green so ObservePoint owns brand yellow. */}
-        <StickyNote tone="green" tilt={-3} size="md">
-          <p>Software engineer at ObservePoint.</p>
+        {/* Soft green intro — title uses sticky-title (same style as ObservePoint heading). */}
+        <StickyNote title="Software Engineer" tone="green" tilt={-3} size="md">
+          {null}
         </StickyNote>
 
         <StickyNote title="ObservePoint" tone="yellow" tilt={2} size="md">
