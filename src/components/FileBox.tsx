@@ -205,14 +205,6 @@ export function FileBox({ projects, muted, openFashion }: Props) {
             <span className="file-crate-rivet" />
           </div>
 
-          <div className="file-crate-face" aria-hidden="true">
-            <span className="file-crate-handle" />
-            <span className="file-crate-rivet face-a" />
-            <span className="file-crate-rivet face-b" />
-            <span className="file-crate-rivet face-c" />
-            <span className="file-crate-rivet face-d" />
-          </div>
-
           <div
             className={`file-stack${liftedId ? ' has-lift' : ''}${revealedId ? ' has-reveal' : ''}`}
             role="list"
@@ -340,6 +332,11 @@ export function FileBox({ projects, muted, openFashion }: Props) {
               aria-hidden="true"
               style={{ '--tab-slot': FILE_BOX_TAB_COLUMNS - 1 } as CSSProperties}
             />
+          </div>
+
+          {/* Front wall sits above every folder sheet so folders rise from behind the box. */}
+          <div className="file-crate-front" aria-hidden="true">
+            <span className="file-crate-front-lip" />
           </div>
         </div>
       </div>
