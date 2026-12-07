@@ -1,5 +1,5 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FileBox } from './FileBox'
 import {
   FILE_BOX_TAB_COLUMNS,
@@ -36,27 +36,8 @@ const sample: Project[] = [
 ]
 
 describe('FileBox', () => {
-  beforeEach(() => {
-    vi.useFakeTimers()
-    Object.defineProperty(window, 'matchMedia', {
-      writable: true,
-      configurable: true,
-      value: vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    })
-  })
-
   afterEach(() => {
     cleanup()
-    vi.useRealTimers()
   })
 
   it('places tabs on a 12-column grid with mini game last and a spare slot', () => {
@@ -67,6 +48,8 @@ describe('FileBox', () => {
     expect(folders).toHaveLength(11)
     expect(FILE_BOX_TAB_COLUMNS).toBe(12)
     expect(document.querySelector('.file-tab-spare')).not.toBeNull()
+    expect(document.querySelector('.file-crate-front')).not.toBeNull()
+    expect(document.querySelector('.file-crate-face')).toBeNull()
 
     const labels = folders.map((folder) =>
       folder.querySelector('.file-folder-tab-window')?.textContent,
@@ -90,35 +73,55 @@ describe('FileBox', () => {
     })
   })
 
-  it('lifts fully before revealing details on open', () => {
+  it('opens an accessible dialog with project details on tab click', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
     const tab = screen.getByRole('button', { name: 'simon game' })
+    expect(tab).toHaveAttribute('aria-haspopup', 'dialog')
     fireEvent.click(tab)
 
-    const folder = tab.closest('.file-folder')
-    expect(folder).toHaveClass('is-lifted')
-    expect(folder).not.toHaveClass('is-revealed')
     expect(tab).toHaveAttribute('aria-expanded', 'true')
-
-    const panel = document.getElementById(tab.getAttribute('aria-controls')!)
-    expect(panel).toHaveAttribute('hidden')
-
-    act(() => {
-      vi.advanceTimersByTime(420)
-    })
-
-    expect(folder).toHaveClass('is-revealed')
-    expect(panel).not.toHaveAttribute('hidden')
-    expect(within(panel!).getByText(/Classic memory game/i)).toBeInTheDocument()
-    expect(within(panel!).getByRole('link', { name: 'Demo' })).toHaveAttribute(
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveAttribute('aria-modal', 'true')
+    expect(within(dialog).getByRole('heading', { name: 'Simon Game' })).toBeInTheDocument()
+    expect(within(dialog).getByText(/Classic memory game/i)).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Demo' })).toHaveAttribute(
       'href',
       'https://youtu.be/xqcWQGgMkao',
     )
+    expect(within(dialog).getByRole('button', { name: 'Close' })).toBeInTheDocument()
+
+    const folder = tab.closest('.file-folder')
+    expect(folder).not.toHaveClass('is-lifted')
+    expect(folder).not.toHaveClass('is-revealed')
   })
 
-  it('keeps only one project folder open at a time', () => {
+  it('closes the dialog on Escape, Close, and backdrop click, restoring focus', () => {
+    render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    const tab = screen.getByRole('button', { name: 'simon game' })
+    tab.focus()
+    fireEvent.click(tab)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(document.activeElement).toBe(tab)
+
+    fireEvent.click(tab)
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(document.activeElement).toBe(tab)
+
+    fireEvent.click(tab)
+    fireEvent.click(document.querySelector('.file-dialog-backdrop')!)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(document.activeElement).toBe(tab)
+  })
+
+  it('keeps only one project dialog open at a time', () => {
     render(<FileBox projects={sample} muted openFashion={vi.fn()} />)
     fireEvent.click(screen.getByText('Old School Projects'))
 
@@ -126,17 +129,28 @@ describe('FileBox', () => {
     const todo = screen.getByRole('button', { name: 'todo list' })
 
     fireEvent.click(simon)
-    act(() => {
-      vi.advanceTimersByTime(420)
-    })
     expect(simon).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('heading', { name: 'Simon Game' })).toBeInTheDocument()
 
     fireEvent.click(todo)
-    act(() => {
-      vi.advanceTimersByTime(420)
-    })
     expect(todo).toHaveAttribute('aria-expanded', 'true')
     expect(simon).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('heading', { name: 'Todo List (Next.js)' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Simon Game' })).not.toBeInTheDocument()
+  })
+
+  it('opens fashion details and can launch the mini game', () => {
+    const openFashion = vi.fn()
+    render(<FileBox projects={sample} muted openFashion={openFashion} />)
+    fireEvent.click(screen.getByText('Old School Projects'))
+
+    fireEvent.click(screen.getByRole('button', { name: MINI_GAME_TAB_LABEL }))
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'Old Portfolio Mini Game' })).toBeInTheDocument()
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Play mini game' }))
+    expect(openFashion).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('does not render a separate Old School details archive list', () => {
