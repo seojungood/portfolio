@@ -4,7 +4,8 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type TransitionEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
 } from 'react'
 import {
   FILE_BOX_TAB_COLUMNS,
@@ -22,33 +23,20 @@ type Props = {
 /** Manila / forest green / muted orange-red hanging folders from the reference. */
 const FOLDER_COLORS = ['#f0e2c4', '#3f6b4a', '#c45a45']
 
-const LIFT_MS = 420
-const REVEAL_MS = 280
-const LEAVE_GRACE_MS = 90
-
 type StackItem =
   | { kind: 'fashion'; id: 'fashion'; tabLabel: string }
   | { kind: 'project'; id: string; project: Project; tabLabel: string }
 
-function prefersReducedMotion() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
 
 export function FileBox({ projects, muted, openFashion }: Props) {
-  const baseId = useId()
+  const dialogId = useId()
+  const titleId = useId()
   const [openId, setOpenId] = useState<string | null>(null)
-  const [liftedId, setLiftedId] = useState<string | null>(null)
-  const [revealedId, setRevealedId] = useState<string | null>(null)
-  const openIdRef = useRef<string | null>(null)
-  const leaveTimer = useRef<number | null>(null)
-  const liftTimer = useRef<number | null>(null)
-  const lowerTimer = useRef<number | null>(null)
-  const intentRef = useRef<string | null>(null)
-
-  openIdRef.current = openId
+  const dialogRef = useRef<HTMLDivElement | null>(null)
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
 
   const items: StackItem[] = [
     ...projects.map((project) => ({
@@ -60,118 +48,80 @@ export function FileBox({ projects, muted, openFashion }: Props) {
     { kind: 'fashion', id: 'fashion', tabLabel: MINI_GAME_TAB_LABEL },
   ]
 
-  function clearTimers() {
-    if (leaveTimer.current != null) {
-      window.clearTimeout(leaveTimer.current)
-      leaveTimer.current = null
+  const openItem = items.find((item) => item.id === openId) ?? null
+
+  useEffect(() => {
+    if (!openId) return
+
+    const previouslyFocused = triggerRef.current
+    const node = dialogRef.current
+    const focusClose = () => {
+      closeBtnRef.current?.focus()
     }
-    if (liftTimer.current != null) {
-      window.clearTimeout(liftTimer.current)
-      liftTimer.current = null
-    }
-    if (lowerTimer.current != null) {
-      window.clearTimeout(lowerTimer.current)
-      lowerTimer.current = null
-    }
-  }
+    const t = window.setTimeout(focusClose, 0)
 
-  useEffect(() => () => clearTimers(), [])
-
-  function finishLift(id: string) {
-    if (intentRef.current !== id) return
-    setRevealedId(id)
-  }
-
-  function raiseFolder(id: string) {
-    intentRef.current = id
-    if (leaveTimer.current != null) {
-      window.clearTimeout(leaveTimer.current)
-      leaveTimer.current = null
-    }
-    if (lowerTimer.current != null) {
-      window.clearTimeout(lowerTimer.current)
-      lowerTimer.current = null
-    }
-    if (liftTimer.current != null) {
-      window.clearTimeout(liftTimer.current)
-      liftTimer.current = null
-    }
-
-    setLiftedId(id)
-    // Drop any prior folder's reveal immediately when switching tabs.
-    setRevealedId((current) => (current === id ? current : null))
-
-    if (prefersReducedMotion()) {
-      setRevealedId(id)
-      return
-    }
-
-    liftTimer.current = window.setTimeout(() => finishLift(id), LIFT_MS)
-  }
-
-  function settleAfterLeave(id: string) {
-    const pinned = openIdRef.current
-    if (pinned && pinned !== id) {
-      raiseFolder(pinned)
-      return
-    }
-    if (pinned === id) return
-
-    intentRef.current = null
-    setLiftedId((current) => (current === id ? null : current))
-  }
-
-  function lowerFolder(id: string) {
-    if (openIdRef.current === id) return
-    if (intentRef.current !== id && liftedId !== id) return
-
-    setRevealedId((current) => (current === id ? null : current))
-
-    if (prefersReducedMotion()) {
-      settleAfterLeave(id)
-      return
-    }
-
-    lowerTimer.current = window.setTimeout(() => settleAfterLeave(id), REVEAL_MS)
-  }
-
-  function scheduleLeave(id: string) {
-    if (openIdRef.current === id) return
-    if (leaveTimer.current != null) window.clearTimeout(leaveTimer.current)
-    leaveTimer.current = window.setTimeout(() => {
-      leaveTimer.current = null
-      lowerFolder(id)
-    }, LEAVE_GRACE_MS)
-  }
-
-  function toggleProject(id: string) {
-    const closing = openIdRef.current === id
-    if (closing) {
-      setOpenId(null)
-      intentRef.current = null
-      clearTimers()
-      setRevealedId(null)
-      if (prefersReducedMotion()) {
-        setLiftedId((lifted) => (lifted === id ? null : lifted))
-      } else {
-        lowerTimer.current = window.setTimeout(() => {
-          setLiftedId((lifted) => (lifted === id ? null : lifted))
-        }, REVEAL_MS)
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpenId(null)
+        return
       }
-      return
+      if (event.key !== 'Tab' || !node) return
+      const focusables = [...node.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+        (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true',
+      )
+      if (focusables.length === 0) {
+        event.preventDefault()
+        return
+      }
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement as HTMLElement | null
+      if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
 
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      window.clearTimeout(t)
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+      previouslyFocused?.focus()
+    }
+  }, [openId])
+
+  function openItemDialog(item: StackItem, trigger: HTMLElement) {
+    triggerRef.current = trigger
     playPeel(muted)
-    setOpenId(id)
-    raiseFolder(id)
+    setOpenId(item.id)
   }
 
-  function onFolderTransitionEnd(id: string, event: TransitionEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget) return
-    if (event.propertyName !== 'transform') return
-    if (intentRef.current === id && revealedId !== id) {
-      finishLift(id)
+  function closeDialog() {
+    setOpenId(null)
+  }
+
+  function onBackdropClick(event: ReactMouseEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) closeDialog()
+  }
+
+  function onDialogKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      event.stopPropagation()
+      closeDialog()
     }
+  }
+
+  function launchFashion() {
+    closeDialog()
+    openFashion()
   }
 
   return (
@@ -205,16 +155,8 @@ export function FileBox({ projects, muted, openFashion }: Props) {
             <span className="file-crate-rivet" />
           </div>
 
-          <div className="file-crate-face" aria-hidden="true">
-            <span className="file-crate-handle" />
-            <span className="file-crate-rivet face-a" />
-            <span className="file-crate-rivet face-b" />
-            <span className="file-crate-rivet face-c" />
-            <span className="file-crate-rivet face-d" />
-          </div>
-
           <div
-            className={`file-stack${liftedId ? ' has-lift' : ''}${revealedId ? ' has-reveal' : ''}`}
+            className="file-stack"
             role="list"
             style={
               {
@@ -225,117 +167,129 @@ export function FileBox({ projects, muted, openFashion }: Props) {
           >
             {items.map((item, i) => {
               const tone = i % 3
-              const lifted = liftedId === item.id
-              const revealed = revealedId === item.id
+              const expanded = openId === item.id
               const style = {
                 '--folder': FOLDER_COLORS[tone],
                 '--stack-i': i,
                 '--tab-slot': i,
               } as CSSProperties
 
-              if (item.kind === 'fashion') {
-                return (
-                  <div
-                    key={item.id}
-                    className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''} playable`}
-                    role="listitem"
-                    style={style}
-                    onMouseEnter={() => raiseFolder(item.id)}
-                    onMouseLeave={() => scheduleLeave(item.id)}
-                    onTransitionEnd={(e) => onFolderTransitionEnd(item.id, e)}
-                  >
-                    <button
-                      type="button"
-                      className="file-folder-tab"
-                      onClick={openFashion}
-                      onFocus={() => raiseFolder(item.id)}
-                      onBlur={() => scheduleLeave(item.id)}
-                    >
-                      <span className="file-folder-tab-window">{item.tabLabel}</span>
-                    </button>
-                    <div className="file-folder-sheet" aria-hidden={!revealed}>
-                      <strong>Old Portfolio Mini Game</strong>
-                      <span className="file-folder-meta">Fashion show dress-up</span>
-                      <div className="file-folder-panel" hidden={!revealed}>
-                        <p>Old Portfolio Mini Game — fashion show dress-up.</p>
-                      </div>
-                    </div>
-                  </div>
-                )
-              }
-
-              const p = item.project
-              const expanded = openId === p.id
-              const panelId = `${baseId}-${p.id}`
-              const showPanel = revealed
               return (
                 <div
-                  key={p.id}
-                  className={`file-folder tone-${tone}${lifted ? ' is-lifted' : ''}${revealed ? ' is-revealed' : ''}${expanded ? ' is-open' : ''}`}
+                  key={item.id}
+                  className={`file-folder tone-${tone}${item.kind === 'fashion' ? ' playable' : ''}`}
                   role="listitem"
                   style={style}
-                  onMouseEnter={() => raiseFolder(p.id)}
-                  onMouseLeave={() => scheduleLeave(p.id)}
-                  onTransitionEnd={(e) => onFolderTransitionEnd(p.id, e)}
                 >
                   <button
                     type="button"
                     className="file-folder-tab"
+                    aria-haspopup="dialog"
                     aria-expanded={expanded}
-                    aria-controls={panelId}
-                    onClick={() => toggleProject(p.id)}
-                    onFocus={() => raiseFolder(p.id)}
-                    onBlur={() => scheduleLeave(p.id)}
+                    aria-controls={expanded ? dialogId : undefined}
+                    onClick={(e) => openItemDialog(item, e.currentTarget)}
                   >
                     <span className="file-folder-tab-window">{item.tabLabel}</span>
                   </button>
-                  <div className="file-folder-sheet" aria-hidden={!revealed}>
-                    <img
-                      className="file-folder-thumb"
-                      src={p.image}
-                      alt=""
-                      width={160}
-                      height={100}
-                      loading="lazy"
-                    />
-                    <strong>{p.name}</strong>
-                    <span className="file-folder-meta">{p.skills}</span>
-                    <div
-                      id={panelId}
-                      className="file-folder-panel"
-                      hidden={!showPanel}
-                    >
-                      <p>{p.summary}</p>
-                      <p className="file-folder-meta">
-                        <strong>Skills:</strong> {p.skills}
-                      </p>
-                      <div className="chip-row">
-                        {p.links.map((l) => (
-                          <a
-                            key={l.href + l.label}
-                            className="chip"
-                            href={l.href}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {l.label}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
+                  <div className="file-folder-sheet" aria-hidden="true">
+                    {item.kind === 'project' ? (
+                      <img
+                        className="file-folder-thumb"
+                        src={item.project.image}
+                        alt=""
+                        width={160}
+                        height={100}
+                        loading="lazy"
+                      />
+                    ) : null}
                   </div>
                 </div>
               )
             })}
-            {/* Spare 12th column — no folder; reserved for a future tab. */}
+
             <div
               className="file-tab-spare"
               aria-hidden="true"
               style={{ '--tab-slot': FILE_BOX_TAB_COLUMNS - 1 } as CSSProperties}
             />
           </div>
+
+          {/* Front wall: folders sit behind this lip (kept from fb376d2, no motion). */}
+          <div className="file-crate-front" aria-hidden="true">
+            <span className="file-crate-front-lip" />
+          </div>
         </div>
       </div>
+
+      {openItem ? (
+        <div
+          className="file-dialog-backdrop"
+          onClick={onBackdropClick}
+          onKeyDown={onDialogKeyDown}
+        >
+          <div
+            ref={dialogRef}
+            id={dialogId}
+            className="file-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+          >
+            <div className="file-dialog-header">
+              <h2 id={titleId} className="file-dialog-title">
+                {openItem.kind === 'fashion'
+                  ? 'Old Portfolio Mini Game'
+                  : openItem.project.name}
+              </h2>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="file-dialog-close"
+                onClick={closeDialog}
+              >
+                Close
+              </button>
+            </div>
+
+            {openItem.kind === 'fashion' ? (
+              <div className="file-dialog-body">
+                <p>Fashion show dress-up from the old portfolio.</p>
+                <button type="button" className="chip" onClick={launchFashion}>
+                  Play mini game
+                </button>
+              </div>
+            ) : (
+              <div className="file-dialog-body">
+                <img
+                  className="file-dialog-thumb"
+                  src={openItem.project.image}
+                  alt=""
+                  width={320}
+                  height={200}
+                  loading="lazy"
+                />
+                <p>{openItem.project.summary}</p>
+                <p className="file-folder-meta">
+                  <strong>Skills:</strong> {openItem.project.skills}
+                </p>
+                <div className="chip-row">
+                  {openItem.project.links.map((l) => (
+                    <a
+                      key={l.href + l.label}
+                      className="chip"
+                      href={l.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
     </details>
   )
 }

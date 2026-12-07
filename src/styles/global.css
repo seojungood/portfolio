@@ -547,12 +547,15 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   font-size: 0.85rem !important;
 }
 
+/* Old School blue plastic hanging-folder crate — static tabs + modal details. */
 .file-box {
   --crate-blue: #2f78b8;
   --crate-blue-deep: #1f5f96;
   --crate-blue-edge: #184e7c;
   --crate-rib: rgba(255, 255, 255, 0.14);
   --crate-rib-dark: rgba(10, 40, 70, 0.18);
+  /* ~1.3× prior crate scale (from 38dd72f / 4d345c3), no motion code. */
+  --file-scale: 1.3;
   margin-top: 1.75rem;
 }
 
@@ -578,7 +581,6 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.28) inset,
     0 8px 18px -10px rgba(20, 40, 70, 0.55);
-  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .file-box-summary::-webkit-details-marker {
@@ -587,10 +589,6 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 
 .file-box-summary:hover {
   filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.34) inset,
-    0 12px 22px -10px rgba(20, 40, 70, 0.6);
 }
 
 .file-box-summary:focus-visible {
@@ -614,11 +612,11 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 
 .file-crate {
   display: grid;
-  grid-template-columns: minmax(28px, 48px) minmax(0, 1fr);
+  grid-template-columns: minmax(36px, 62px) minmax(0, 1fr);
   gap: 0;
   border: 2px solid var(--crate-blue-edge);
   border-top: 0;
-  border-radius: 0 0 12px 10px;
+  border-radius: 0 0 14px 12px;
   overflow: visible;
   box-shadow:
     0 16px 28px -14px rgba(10, 24, 40, 0.65),
@@ -631,7 +629,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   flex-direction: column;
   justify-content: space-evenly;
   align-items: center;
-  padding: 1.2rem 0.25rem;
+  padding: 1.4rem 0.3rem;
   background:
     repeating-linear-gradient(
       180deg,
@@ -645,6 +643,7 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 .file-crate-body {
   position: relative;
   min-width: 0;
+  overflow: visible;
   background:
     repeating-linear-gradient(
       90deg,
@@ -652,15 +651,15 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
       transparent 1px 8px
     ),
     linear-gradient(180deg, #3a86c2 0%, var(--crate-blue) 42%, var(--crate-blue-deep) 100%);
-  padding: 0.55rem 0.7rem 0.85rem;
+  padding: 0.7rem 0.9rem 1.1rem;
 }
 
 .file-crate-rail {
   position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  top: 0.35rem;
-  height: 5px;
+  left: 0.7rem;
+  right: 0.7rem;
+  top: 0.45rem;
+  height: 6px;
   border-radius: 2px;
   background: linear-gradient(180deg, #d7dee6, #9aa6b4 55%, #7f8b99);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
@@ -670,10 +669,10 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
 
 .file-crate-flap {
   position: absolute;
-  left: 0.45rem;
-  right: 0.45rem;
+  left: 0.55rem;
+  right: 0.55rem;
   top: 0;
-  height: 18px;
+  height: 22px;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -691,45 +690,9 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   pointer-events: none;
 }
 
-.file-crate-face {
-  position: absolute;
-  right: 0.45rem;
-  bottom: 0.55rem;
-  width: min(28%, 120px);
-  height: 42%;
-  min-height: 88px;
-  border-radius: 4px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      var(--crate-rib) 0 1px,
-      transparent 1px 7px
-    ),
-    linear-gradient(180deg, #3480bd, #226493);
-  border: 2px solid var(--crate-blue-edge);
-  box-shadow: -4px 0 10px -6px rgba(0, 0, 0, 0.35);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.file-crate-handle {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: 62%;
-  height: 28%;
-  transform: translate(-50%, -50%);
-  border-radius: 6px;
-  background: #123a5c;
-  box-shadow:
-    0 0 0 2px rgba(20, 60, 95, 0.85),
-    0 1px 0 rgba(255, 255, 255, 0.18) inset,
-    inset 0 8px 10px rgba(0, 0, 0, 0.35);
-}
-
 .file-crate-rivet {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #7eb6e2, #2a6fa8 55%, #184e7c);
   box-shadow:
@@ -738,61 +701,61 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   flex: 0 0 auto;
 }
 
-.file-crate-face .file-crate-rivet {
+/* Front wall from fb376d2 / 231eeeb — folders sit behind the lip; no motion. */
+.file-crate-front {
   position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.4rem;
+  z-index: 80;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--crate-rib) 0 1px,
+      transparent 1px 8px
+    ),
+    linear-gradient(180deg, #3f8ac7 0%, var(--crate-blue) 38%, var(--crate-blue-deep) 100%);
+  border-top: 2px solid var(--crate-blue-edge);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 -10px 18px -12px rgba(10, 24, 40, 0.45);
+  border-radius: 0 0 10px 10px;
 }
 
-.file-crate-face .face-a {
-  top: 8px;
-  left: 7px;
-}
-.file-crate-face .face-b {
-  top: 8px;
-  right: 7px;
-}
-.file-crate-face .face-c {
-  bottom: 8px;
-  left: 7px;
-}
-.file-crate-face .face-d {
-  bottom: 8px;
-  right: 7px;
+.file-crate-front-lip {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  top: -6px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #c5ced8, #8f9aa8 55%, #6f7b89);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
 }
 
 .file-stack {
-  --peek: 0.72rem;
-  --sheet-h: 8.5rem;
-  --tab-h: 1.7rem;
-  --lift-out: calc(var(--sheet-h) + 1.25rem);
+  --peek: 0.94rem;
+  --sheet-h: 11rem;
+  --tab-h: 2.2rem;
   --tab-columns: 12;
+  --stack-stage: calc(
+    var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 3.4rem
+  );
   position: relative;
-  z-index: 2;
-  width: min(100%, 640px);
-  margin: 1.35rem auto 0.35rem;
-  min-height: calc(var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek));
-  padding-bottom: 0.35rem;
-  /* Room above the crate rim for the full pull-out lift. */
-  padding-top: 0.25rem;
-}
-
-.file-stack.has-lift {
-  /* Reserve space above the resting stack so the pull-out isn't clipped. */
-  padding-top: var(--lift-out);
-  min-height: calc(
-    var(--lift-out) + var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek)
-  );
-  padding-bottom: 1.5rem;
-}
-
-.file-stack.has-reveal {
-  min-height: calc(
-    var(--lift-out) + var(--tab-h) + var(--sheet-h) + 7.5rem +
-      (var(--stack-count, 1) - 1) * var(--peek)
-  );
+  /* Stay below .file-crate-front (80) so the wall covers the lower sheet edge. */
+  z-index: 1;
+  width: min(100%, 832px);
+  margin: 1.55rem auto 0.4rem;
+  height: var(--stack-stage);
+  min-height: var(--stack-stage);
+  max-height: var(--stack-stage);
+  padding: 0.3rem 0 0;
+  overflow: visible;
 }
 
 .file-folder {
-  --lift: 0px;
   position: absolute;
   left: 0;
   right: 0;
@@ -801,38 +764,92 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   z-index: calc(var(--stack-count, 12) - var(--stack-i, 0));
   display: flex;
   flex-direction: column;
-  color: #1c1915;
-  transform: translateY(var(--lift));
-  transition:
-    transform 0.42s cubic-bezier(0.22, 0.7, 0.25, 1),
-    filter 0.42s ease;
+  align-items: stretch;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
-}
-
-.file-folder.is-lifted {
-  --lift: calc(var(--lift-out) * -1);
-  z-index: calc(var(--stack-count, 12) + 40);
-  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
 }
 
 .file-folder-tab {
+  pointer-events: auto;
   display: flex;
   box-sizing: border-box;
   width: calc(100% / var(--tab-columns, 12));
-  margin: 0;
   margin-left: calc(var(--tab-slot, 0) * 100% / var(--tab-columns, 12));
-  padding: 0.15rem;
-  border-radius: 4px 4px 0 0;
+  padding: 0.2rem;
+  border-radius: 5px 5px 0 0;
   border: 1px solid rgba(120, 140, 160, 0.55);
   border-bottom: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(220, 230, 240, 0.62));
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  align-self: flex-start;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
-  z-index: 2;
-  align-self: flex-start;
+}
+
+.file-folder-tab-window {
+  display: block;
+  width: 100%;
+  padding: 0.22rem 0.28rem;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #243040;
+}
+
+.file-folder-tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  z-index: 5;
+}
+
+.file-folder-tab:hover .file-folder-tab-window,
+.file-folder-tab:focus-visible .file-folder-tab-window {
+  background: #fff;
+}
+
+.file-folder-sheet {
+  display: block;
+  height: var(--sheet-h);
+  min-height: var(--sheet-h);
+  max-height: var(--sheet-h);
+  margin-top: -1px;
+  padding: 0.55rem;
+  border-radius: 2px 2px 6px 6px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--folder, #f0e2c4) 88%, white),
+    var(--folder, #f0e2c4)
+  );
+  border: 1px solid rgba(40, 40, 40, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 10px 16px -12px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.file-folder-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  opacity: 0.55;
+}
+
+.file-folder.playable .file-folder-sheet {
+  box-shadow:
+    0 0 0 1px rgba(31, 111, 74, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 10px 16px -12px rgba(0, 0, 0, 0.45);
 }
 
 .file-tab-spare {
@@ -845,171 +862,90 @@ html[data-theme="dark"] .sticky-note:not(.tone-ink) {
   pointer-events: none;
 }
 
-.file-folder-tab-window {
-  display: block;
-  width: 100%;
-  padding: 0.18rem 0.2rem;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.78);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #243040;
+.file-folder-meta {
+  font-size: 0.78rem;
+  color: #5c5348;
+  line-height: 1.3;
 }
 
-.file-folder-tab:focus-visible {
+/* Instant modal — no enter/exit animation. */
+.file-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(12, 18, 28, 0.55);
+}
+
+.file-dialog {
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  max-height: min(85vh, 36rem);
+  overflow: auto;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper, #f7f3ea) 94%, white);
+  color: var(--ink, #1c1915);
+  border: 2px solid var(--crate-blue-edge);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+}
+
+.file-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.file-dialog-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.file-dialog-close {
+  flex: 0 0 auto;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(40, 60, 90, 0.35);
+  background: #eef3f8;
+  color: #1c2836;
+}
+
+.file-dialog-close:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-.file-folder-tab:hover .file-folder-tab-window,
-.file-folder-tab:focus-visible .file-folder-tab-window {
-  background: #fff;
+.file-dialog-body {
+  display: grid;
+  gap: 0.65rem;
 }
 
-.file-folder-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-height: var(--sheet-h);
-  margin-top: -1px;
-  padding: 0.65rem 0.7rem 0.75rem;
-  border-radius: 2px 2px 5px 5px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--folder, #f0e2c4) 88%, white),
-    var(--folder, #f0e2c4)
-  );
-  border: 1px solid rgba(40, 40, 40, 0.18);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.32) inset,
-    0 10px 16px -12px rgba(0, 0, 0, 0.45);
-}
-
-/* Details stay collapsed until the lift finishes (is-revealed). */
-.file-folder-sheet > .file-folder-thumb,
-.file-folder-sheet > strong,
-.file-folder-sheet > .file-folder-meta {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
+.file-dialog-body p {
   margin: 0;
-  transform: translateY(0.35rem);
-  transition:
-    opacity 0.28s ease 0s,
-    max-height 0.28s ease 0s,
-    transform 0.28s ease 0s,
-    margin 0.28s ease 0s;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
-.file-folder.is-revealed .file-folder-sheet > .file-folder-thumb,
-.file-folder.is-revealed .file-folder-sheet > strong,
-.file-folder.is-revealed .file-folder-sheet > .file-folder-meta {
-  opacity: 1;
-  max-height: 6rem;
-  transform: translateY(0);
-}
-
-.file-folder.is-revealed .file-folder-sheet > .file-folder-thumb {
-  margin-bottom: 0.15rem;
-}
-
-.file-folder.is-revealed .file-folder-sheet > strong {
-  max-height: 2.5rem;
-}
-
-.file-folder.tone-1 .file-folder-sheet,
-.file-folder.tone-2 .file-folder-sheet {
-  color: #f7f3ea;
-}
-
-.file-folder.tone-1 .file-folder-meta,
-.file-folder.tone-2 .file-folder-meta {
-  color: rgba(247, 243, 234, 0.82);
-}
-
-.file-folder-panel {
-  margin-top: 0;
-  padding: 0;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  background: rgba(255, 252, 245, 0.96);
-  color: #1c1915;
-  border: 0 solid transparent;
-  box-shadow: none;
-  transition:
-    opacity 0.28s ease,
-    max-height 0.28s ease,
-    margin 0.28s ease,
-    padding 0.28s ease,
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
-}
-
-.file-folder.is-revealed .file-folder-panel:not([hidden]) {
-  margin-top: 0.45rem;
-  padding: 0.7rem 0.75rem 0.8rem;
-  max-height: 14rem;
-  opacity: 1;
-  border: 1px solid rgba(40, 40, 40, 0.14);
-  box-shadow: 0 8px 16px -12px rgba(0, 0, 0, 0.4);
-}
-
-.file-folder-panel[hidden] {
-  display: none;
-}
-
-.file-folder-panel p {
-  margin: 0 0 0.45rem;
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-
-.file-folder-panel .file-folder-meta {
-  color: #5c5348;
-}
-
-.file-folder-panel .chip-row {
-  margin-top: 0.55rem;
-}
-
-.file-folder-panel .chip {
-  background: rgba(255, 255, 255, 0.8);
-}
-
-.file-folder-thumb {
+.file-dialog-thumb {
   width: 100%;
-  height: 64px;
+  max-height: 12rem;
   object-fit: cover;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
 }
 
-.file-folder-sheet strong {
-  font-size: 0.9rem;
-  line-height: 1.2;
-}
-
-.file-folder-meta {
-  font-size: 0.72rem;
-  color: #5c5348;
-  line-height: 1.25;
-}
-
-.file-folder.playable .file-folder-sheet {
-  box-shadow:
-    0 0 0 1px rgba(31, 111, 74, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.32) inset,
-    0 10px 16px -12px rgba(0, 0, 0, 0.45);
-}
-
-.file-folder.is-revealed .file-folder-sheet {
-  min-height: calc(var(--sheet-h) + 4.5rem);
+.file-dialog-body .chip-row {
+  margin-top: 0.2rem;
 }
 
 html[data-theme="dark"] .file-box-summary,
@@ -1018,6 +954,17 @@ html[data-theme="dark"] .file-crate {
     0 1px 0 rgba(255, 220, 160, 0.1) inset,
     0 14px 28px -12px rgba(0, 0, 0, 0.75),
     0 0 28px -16px rgba(255, 180, 80, 0.22);
+}
+
+html[data-theme="dark"] .file-dialog {
+  background: color-mix(in srgb, var(--paper, #2a241c) 90%, black);
+  color: var(--ink, #f4efe6);
+}
+
+html[data-theme="dark"] .file-dialog-close {
+  background: #3a3228;
+  color: #f4efe6;
+  border-color: rgba(255, 220, 160, 0.25);
 }
 
 @media (max-width: 720px) {
@@ -1029,47 +976,40 @@ html[data-theme="dark"] .file-crate {
     display: none;
   }
 
-  .file-crate-face {
-    width: min(34%, 108px);
-    min-height: 72px;
+  .file-crate-front {
+    height: 3.6rem;
   }
 
   .file-stack {
     width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
   }
 
   .file-folder-tab-window {
-    font-size: 0.52rem;
-    padding: 0.14rem 0.12rem;
+    font-size: 0.62rem;
   }
 }
 
 @media (max-width: 480px) {
   .file-stack {
-    --peek: 0.55rem;
-    --sheet-h: 7.75rem;
-    --lift-out: calc(var(--sheet-h) + 0.85rem);
+    --peek: 0.72rem;
+    --sheet-h: 9.5rem;
+    --tab-h: 1.9rem;
+    --stack-stage: calc(
+      var(--tab-h) + var(--sheet-h) + (var(--stack-count, 1) - 1) * var(--peek) + 2.8rem
+    );
   }
 
-  .file-crate-face {
-    display: none;
+  .file-crate-front {
+    height: 3.2rem;
   }
 
   .file-folder-tab-window {
-    font-size: 0.48rem;
+    font-size: 0.55rem;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .file-folder,
-  .file-folder-sheet > .file-folder-thumb,
-  .file-folder-sheet > strong,
-  .file-folder-sheet > .file-folder-meta,
-  .file-folder-panel {
-    transition: none;
-  }
-}
-
 
 .fashion-anchor {
   margin-top: 1.5rem;
